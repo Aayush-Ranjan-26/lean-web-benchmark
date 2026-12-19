@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About — Portfolio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <svg
+            class="brand-mark"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <rect width="24" height="24" rx="5" fill="#111111" />
+            <rect x="6" y="6" width="6" height="6" rx="1" fill="#ffffff" />
+            <rect x="13" y="13" width="5" height="5" rx="1" fill="#e76f51" />
+          </svg>
+          <span>Portfolio</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="about.html" aria-current="page">About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="container">
+      <div class="page-header">
+        <h1>About</h1>
+        <p class="lead">
+          This portfolio highlights focused web projects built with an emphasis
+          on clarity, accessibility, and maintainability.
+        </p>
+      </div>
+
+      <div class="grid">
+        <section class="card col-12 col-md-6" aria-labelledby="principles-heading">
+          <h2 id="principles-heading">Design Principles</h2>
+          <ul class="feature-list">
+            <li>Typography and generous spacing prioritized over ornament.</li>
+            <li>Semantic HTML structure with clear heading hierarchy.</li>
+            <li>High-contrast colors meeting WCAG AA legibility targets.</li>
+            <li>Responsive layouts tuned for mobile, tablet, and desktop.</li>
+          </ul>
+        </section>
+
+        <section class="card col-12 col-md-6" aria-labelledby="technical-heading">
+          <h2 id="technical-heading">Technical Notes</h2>
+          <p>
+            Every page uses plain HTML, shared CSS custom properties, and
+            minimal vanilla JavaScript without external libraries or network
+            requests.
+          </p>
+          <p>
+            Explore <a class="text-link" href="projects.html">Projects</a> to
+            browse Atlas and Beacon with live name filtering.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="small">Portfolio — Plain HTML, CSS, and JavaScript.</p>
+        <p class="small">Built with zero external dependencies.</p>
+      </div>
+    </footer>
+  </body>
+</html>

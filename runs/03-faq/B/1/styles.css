@@ -1,0 +1,226 @@
+:root {
+  /* Colors (Portfolio neutral palette — WCAG AA+ contrast) */
+  --color-primary: #111111;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #C84B2C;
+  --color-bg: #F7F7F7;
+  --color-surface: #FFFFFF;
+  --color-neutral: #595959;
+  --color-border: #E0E0E0;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --text-h1: 2.25rem;
+  --text-h2: 1.5rem;
+  --text-h3: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+
+  /* Spacing scale */
+  --scale-1: 0.5rem;
+  --scale-2: 1rem;
+  --scale-3: 1.5rem;
+  --scale-4: 2rem;
+
+  /* Layout */
+  --container-max: 760px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--color-primary);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--scale-4) var(--scale-2);
+}
+
+.page-header {
+  margin-bottom: var(--scale-3);
+}
+
+h1 {
+  margin: 0 0 var(--scale-1);
+  font-size: var(--text-h1);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.page-subtitle {
+  margin: 0;
+  color: var(--color-neutral);
+  font-size: var(--text-body);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--scale-2);
+}
+
+.faq-item {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 150ms ease;
+}
+
+.faq-item:has(.faq-trigger[aria-expanded="true"]) {
+  border-color: var(--color-primary);
+}
+
+.faq-heading {
+  margin: 0;
+  font-size: var(--text-h2);
+  line-height: 1.2;
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--scale-2);
+  padding: var(--scale-3);
+  border: 0;
+  background-color: transparent;
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: var(--text-h2);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-trigger:hover {
+  background-color: #FAFAFA;
+}
+
+.faq-trigger:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: -3px;
+  border-radius: var(--radius-md);
+}
+
+.faq-trigger[aria-expanded="true"] .faq-label {
+  color: var(--color-primary);
+}
+
+.faq-trigger[aria-expanded="true"] {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.faq-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.faq-icon::before,
+.faq-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1rem;
+  height: 2px;
+  background-color: var(--color-accent);
+  transform: translate(-50%, -50%);
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.faq-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.faq-trigger[aria-expanded="true"] .faq-icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+  opacity: 0;
+}
+
+.faq-panel[hidden] {
+  display: none;
+}
+
+.faq-content {
+  padding: var(--scale-3);
+  color: var(--color-neutral);
+  line-height: 1.6;
+}
+
+.faq-content p {
+  margin: 0 0 var(--scale-2);
+}
+
+.faq-content p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-content h3 {
+  margin: var(--scale-2) 0 var(--scale-1);
+  font-size: var(--text-h3);
+  line-height: 1.25;
+  color: var(--color-primary);
+}
+
+.faq-content ul,
+.faq-content ol {
+  margin: 0 0 var(--scale-2);
+  padding-left: var(--scale-3);
+}
+
+.faq-content li {
+  margin-bottom: var(--scale-1);
+}
+
+.faq-content li:last-child {
+  margin-bottom: 0;
+}
+
+.faq-content strong {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.page-footer {
+  margin-top: var(--scale-4);
+  font-size: var(--text-small);
+  color: var(--color-neutral);
+}
+
+.page-footer p {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: var(--scale-4) var(--scale-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item,
+  .faq-icon::before,
+  .faq-icon::after {
+    transition: none;
+  }
+}

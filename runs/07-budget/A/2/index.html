@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Budget Planner</title>
+  <style>
+    :root {
+      --color-primary: #0B3D2E;
+      --color-on-primary: #FFFFFF;
+      --color-accent: #F5A623;
+      --color-bg: #FAFAF8;
+      --color-surface: #FFFFFF;
+      --color-text: #111111;
+      --color-neutral: #595959;
+      --color-border: #D9DFDC;
+      --color-danger: #B42318;
+      --color-danger-bg: #FEF3F2;
+
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --scale-1: 0.5rem;
+      --scale-2: 1rem;
+      --scale-3: 1.5rem;
+      --scale-4: 2rem;
+
+      --container-max: 40rem;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--color-text);
+      background: var(--color-bg);
+    }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: var(--scale-3) var(--scale-2);
+    }
+
+    header {
+      margin-bottom: var(--scale-3);
+      border-bottom: 2px solid var(--color-accent);
+      padding-bottom: var(--scale-2);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.25rem;
+      line-height: 1.15;
+      color: var(--color-primary);
+    }
+
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--scale-3);
+      margin-bottom: var(--scale-3);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--scale-2);
+    }
+
+    @media (min-width: 34rem) {
+      .form-grid {
+        grid-template-columns: 2fr 1fr auto;
+        align-items: end;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--scale-1);
+    }
+
+    label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    input {
+      width: 100%;
+      padding: 0.625rem 0.75rem;
+      font: inherit;
+      color: var(--color-text);
+      background: var(--color-surface);
+      border: 1px solid var(--color-neutral);
+      border-radius: var(--radius-sm);
+    }
+
+    button {
+      font: inherit;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      border: 1px solid var(--color-primary);
+      padding: 0.625rem 1.25rem;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: #082D22;
+    }
+
+    .btn-remove {
+      background: transparent;
+      color: var(--color-danger);
+      border: 1px solid var(--color-danger);
+      padding: 0.25rem 0.75rem;
+      font-size: 0.875rem;
+    }
+
+    .btn-remove:hover {
+      background: var(--color-danger-bg);
+    }
+
+    .error {
+      margin: var(--scale-2) 0 0;
+      padding: var(--scale-1) var(--scale-2);
+      color: var(--color-danger);
+      background: var(--color-danger-bg);
+      border: 1px solid var(--color-danger);
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--scale-2);
+      margin-bottom: var(--scale-2);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      line-height: 1.2;
+      color: var(--color-primary);
+    }
+
+    .total-wrap {
+      font-size: 0.875rem;
+      color: var(--color-neutral);
+    }
+
+    #total {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-left: var(--scale-1);
+      font-variant-numeric: tabular-nums;
+    }
+
+    #expenses {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .expense-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--scale-2);
+      padding: var(--scale-2) 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .expense-name {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      flex: 1;
+    }
+
+    .expense-amount {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Budget Planner</h1>
+    </header>
+
+    <main>
+      <section class="card" aria-label="Add an expense">
+        <form id="expense-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="item">Item</label>
+              <input id="item" name="item" type="text" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="amount">Amount</label>
+              <input id="amount" name="amount" type="number" step="0.01" inputmode="decimal">
+            </div>
+            <button class="btn-primary" type="submit">Add expense</button>
+          </div>
+          <p id="error" class="error" role="alert" hidden>Invalid: enter an item name and a positive amount.</p>
+        </form>
+      </section>
+
+      <section class="card" aria-label="Expense list">
+        <div class="summary">
+          <h2>Expenses</h2>
+          <div class="total-wrap">
+            Total<span id="total">$0.00</span>
+          </div>
+        </div>
+        <ul id="expenses"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById("expense-form");
+      const itemInput = document.getElementById("item");
+      const amountInput = document.getElementById("amount");
+      const errorEl = document.getElementById("error");
+      const listEl = document.getElementById("expenses");
+      const totalEl = document.getElementById("total");
+
+      const entries = [];
+      let nextId = 1;
+
+      function formatCurrency(value) {
+        const rounded = Math.round(value * 100) / 100;
+        return "$" + (rounded === 0 ? 0 : rounded).toFixed(2);
+      }
+
+      function validateExpense(rawName, rawAmount) {
+        const name = rawName.trim();
+        const trimmedAmount = rawAmount.trim();
+        const amount = Number(trimmedAmount);
+        if (!name || !trimmedAmount || !Number.isFinite(amount) || amount <= 0) {
+          return null;
+        }
+        return { name, amount };
+      }
+
+      function updateTotal() {
+        const sum = entries.reduce((acc, entry) => acc + entry.amount, 0);
+        totalEl.textContent = formatCurrency(sum);
+      }
+
+      function addExpenseRow(entry) {
+        const li = document.createElement("li");
+        li.className = "expense-row";
+        li.dataset.id = String(entry.id);
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "expense-name";
+        nameSpan.textContent = entry.name;
+
+        const amountSpan = document.createElement("span");
+        amountSpan.className = "expense-amount";
+        amountSpan.textContent = formatCurrency(entry.amount);
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "btn-remove";
+        removeBtn.textContent = "Remove";
+        removeBtn.addEventListener("click", () => {
+          const idx = entries.findIndex((item) => item.id === entry.id);
+          if (idx !== -1) {
+            entries.splice(idx, 1);
+            li.remove();
+            updateTotal();
+          }
+        });
+
+        li.append(nameSpan, amountSpan, removeBtn);
+        listEl.appendChild(li);
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const parsed = validateExpense(itemInput.value, amountInput.value);
+        if (!parsed) {
+          errorEl.hidden = false;
+          return;
+        }
+
+        errorEl.hidden = true;
+        const entry = { id: nextId++, name: parsed.name, amount: parsed.amount };
+        entries.push(entry);
+        addExpenseRow(entry);
+        updateTotal();
+
+        itemInput.value = "";
+        amountInput.value = "";
+        itemInput.focus();
+      });
+    })();
+  </script>
+</body>
+</html>

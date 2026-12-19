@@ -1,0 +1,3 @@
+Create a page headed FAQ. Include buttons named Shipping and Returns. Each controls a panel with id shipping and returns respectively, initially hidden. Clicking toggles its panel and aria-expanded. Opening one closes the other. Include meaningful answers.
+Use plain HTML, CSS and JavaScript with index.html as entry. No external dependencies or network requests.
+Requirements are complete. Proceed without asking questions. Save all files in the current folder.

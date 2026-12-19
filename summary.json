@@ -1,0 +1,200 @@
+{
+  "tasks": {
+    "01-theme": {
+      "A": {
+        "total_tokens": 69122,
+        "loc": 264,
+        "wall_seconds": 90.82668089999788,
+        "pass_rate": 1.0,
+        "n": 3
+      },
+      "B": {
+        "total_tokens": 91849,
+        "loc": 960,
+        "wall_seconds": 124.78348099999857,
+        "pass_rate": 1.0,
+        "n": 3
+      }
+    },
+    "02-counter": {
+      "A": {
+        "total_tokens": 64432,
+        "loc": 148,
+        "wall_seconds": 70.03035230000023,
+        "pass_rate": 1.0,
+        "n": 3
+      },
+      "B": {
+        "total_tokens": 55374,
+        "loc": 268,
+        "wall_seconds": 57.641277899998386,
+        "pass_rate": 1.0,
+        "n": 3
+      }
+    },
+    "03-faq": {
+      "A": {
+        "total_tokens": 69505,
+        "loc": 269,
+        "wall_seconds": 81.37852070000008,
+        "pass_rate": 1.0,
+        "n": 3
+      },
+      "B": {
+        "total_tokens": 63541,
+        "loc": 347,
+        "wall_seconds": 61.73594889999731,
+        "pass_rate": 1.0,
+        "n": 3
+      }
+    },
+    "04-converter": {
+      "A": {
+        "total_tokens": 65332,
+        "loc": 215,
+        "wall_seconds": 67.96226979999847,
+        "pass_rate": 1.0,
+        "n": 3
+      },
+      "B": {
+        "total_tokens": 61639,
+        "loc": 366,
+        "wall_seconds": 67.31151419999878,
+        "pass_rate": 1.0,
+        "n": 3
+      }
+    },
+    "05-contact": {
+      "A": {
+        "total_tokens": 84852,
+        "loc": 350,
+        "wall_seconds": 118.76668110000173,
+        "pass_rate": 1.0,
+        "n": 3
+      },
+      "B": {
+        "total_tokens": 97511,
+        "loc": 821,
+        "wall_seconds": 119.60375740000018,
+        "pass_rate": 1.0,
+        "n": 3
+      }
+    },
+    "06-products": {
+      "A": {
+        "total_tokens": 70122,
+        "loc": 306,
+        "wall_seconds": 78.19848790000106,
+        "pass_rate": 1.0,
+        "n": 3
+      },
+      "B": {
+        "total_tokens": 73635,
+        "loc": 487,
+        "wall_seconds": 77.10307099999773,
+        "pass_rate": 1.0,
+        "n": 3
+      }
+    },
+    "07-budget": {
+      "A": {
+        "total_tokens": 67238,
+        "loc": 407,
+        "wall_seconds": 73.86316860000079,
+        "pass_rate": 1.0,
+        "n": 3
+      },
+      "B": {
+        "total_tokens": 76961,
+        "loc": 642,
+        "wall_seconds": 84.85281799999939,
+        "pass_rate": 1.0,
+        "n": 3
+      }
+    },
+    "08-booking": {
+      "A": {
+        "total_tokens": 82981,
+        "loc": 308,
+        "wall_seconds": 104.87061900000117,
+        "pass_rate": 1.0,
+        "n": 3
+      },
+      "B": {
+        "total_tokens": 73609,
+        "loc": 463,
+        "wall_seconds": 94.57263209999655,
+        "pass_rate": 0.6666666666666666,
+        "n": 3
+      }
+    },
+    "09-portfolio": {
+      "A": {
+        "total_tokens": 89632,
+        "loc": 466,
+        "wall_seconds": 117.25092659999791,
+        "pass_rate": 1.0,
+        "n": 3
+      },
+      "B": {
+        "total_tokens": 88808,
+        "loc": 1033,
+        "wall_seconds": 103.85541099999682,
+        "pass_rate": 1.0,
+        "n": 3
+      }
+    },
+    "10-todo": {
+      "A": {
+        "total_tokens": 94983,
+        "loc": 594,
+        "wall_seconds": 115.10894269999699,
+        "pass_rate": 1.0,
+        "n": 3
+      },
+      "B": {
+        "total_tokens": 88892,
+        "loc": 750,
+        "wall_seconds": 114.12359950000246,
+        "pass_rate": 1.0,
+        "n": 3
+      }
+    }
+  },
+  "overall": {
+    "A": {
+      "total_tokens": 69813.5,
+      "loc": 307.0,
+      "wall_seconds": 86.10260079999898,
+      "pass_rate": 1.0
+    },
+    "B": {
+      "total_tokens": 75298.0,
+      "loc": 564.5,
+      "wall_seconds": 89.71272504999797,
+      "pass_rate": 0.9666666666666667
+    }
+  },
+  "wins": {
+    "total_tokens": [
+      4,
+      6,
+      0
+    ],
+    "loc": [
+      10,
+      0,
+      0
+    ],
+    "wall_seconds": [
+      3,
+      7,
+      0
+    ],
+    "pass_rate": [
+      1,
+      0,
+      9
+    ]
+  }
+}

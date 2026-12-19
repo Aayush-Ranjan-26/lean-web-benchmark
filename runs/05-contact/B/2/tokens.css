@@ -1,0 +1,53 @@
+:root {
+  /* Portfolio palette (clean, neutral, warm terra accent) */
+  --color-primary: #111111;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #E76F51;
+  --color-bg: #F7F7F7;
+  --color-surface: #FFFFFF;
+  /* Darkened from #7D7D7D to meet WCAG AA (7.0:1 on #FFFFFF, 6.5:1 on #F7F7F7) */
+  --color-neutral: #595959;
+  --color-border: #DCDCDC;
+  --color-border-strong: #8C8C8C;
+
+  /* Semantic feedback colors (WCAG AA compliant) */
+  --color-error: #A1321E;
+  --color-error-bg: #FDF3F1;
+  --color-error-border: #D98A7C;
+  --color-success: #0F4C3A;
+  --color-success-bg: #F1F7F4;
+  --color-success-border: #8EBAA8;
+
+  /* Typography — local system stack only (no external requests) */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size-base: 1rem;
+  --font-size-h1: 2.25rem;
+  --font-size-h2: 1.5rem;
+  --font-size-h3: 1.125rem;
+  --font-size-body: 1rem;
+  --font-size-small: 0.875rem;
+  --line-height-heading: 1.15;
+  --line-height-body: 1.5;
+
+  /* Spacing scale */
+  --scale-1: 0.5rem;
+  --scale-2: 1rem;
+  --scale-3: 1.5rem;
+  --scale-4: 2rem;
+  --scale-5: 3rem;
+
+  /* Layout */
+  --container-max: 1200px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --grid-gutter-desktop: 24px;
+  --grid-gutter-tablet: 16px;
+  --grid-gutter-mobile: 12px;
+
+  /* Focus ring */
+  --focus-ring: 3px solid var(--color-primary);
+  --focus-offset: 2px;
+
+  /* Subtle elevation */
+  --shadow-card: 0 1px 2px rgba(17, 17, 17, 0.04), 0 8px 24px rgba(17, 17, 17, 0.04);
+}

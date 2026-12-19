@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FAQ</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="faq-header">
+      <h1>FAQ</h1>
+      <p class="faq-intro">Common questions about shipping and returns.</p>
+    </header>
+
+    <section class="faq-list" aria-label="Frequently asked questions">
+      <div class="faq-item">
+        <h2 class="faq-heading">
+          <button
+            id="shipping-trigger"
+            class="faq-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="shipping"
+          >Shipping<svg
+              class="faq-icon"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+            ><path
+                d="M5 7.5L10 12.5L15 7.5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg></button>
+        </h2>
+        <div
+          id="shipping"
+          class="faq-panel"
+          role="region"
+          aria-labelledby="shipping-trigger"
+          hidden
+        >
+          <p>
+            Orders are processed on business days. Available shipping methods and estimated
+            delivery windows are shown at checkout based on your destination and selected option.
+          </p>
+          <p>
+            Once your order ships, you receive a confirmation with a tracking number so you can
+            follow the package through to delivery. Weekend and holiday schedules may affect
+            carrier transit times.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h2 class="faq-heading">
+          <button
+            id="returns-trigger"
+            class="faq-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="returns"
+          >Returns<svg
+              class="faq-icon"
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+            ><path
+                d="M5 7.5L10 12.5L15 7.5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg></button>
+        </h2>
+        <div
+          id="returns"
+          class="faq-panel"
+          role="region"
+          aria-labelledby="returns-trigger"
+          hidden
+        >
+          <p>
+            Eligible items can be returned unused and in their original packaging with proof of
+            purchase. Check the return policy details provided with your order for the applicable
+            return window and any excluded categories.
+          </p>
+          <p>
+            After a return is received and inspected, approved refunds are issued back to the
+            original payment method. Processing times depend on your bank or card issuer.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

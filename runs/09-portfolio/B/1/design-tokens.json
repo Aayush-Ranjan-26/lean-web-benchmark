@@ -1,0 +1,51 @@
+{
+  "palette": "Portfolio (clean, neutral)",
+  "color": {
+    "primary": "#111111",
+    "onPrimary": "#FFFFFF",
+    "accent": "#E76F51",
+    "accentInk": "#A83E24",
+    "accentSoft": "#FBEAE5",
+    "background": "#F7F7F7",
+    "surface": "#FFFFFF",
+    "surfaceMuted": "#EFEFEF",
+    "neutral": "#595959",
+    "border": "#DEDEDE",
+    "focus": "#111111"
+  },
+  "typography": {
+    "fontHeading": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "fontBody": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "baseSize": "16px",
+    "scale": {
+      "h1": "2.25rem",
+      "h2": "1.5rem",
+      "h3": "1.125rem",
+      "body": "1rem",
+      "small": "0.875rem"
+    },
+    "lineHeight": {
+      "heading": 1.15,
+      "body": 1.55
+    }
+  },
+  "spacing": {
+    "scale1": "0.5rem",
+    "scale2": "1rem",
+    "scale3": "1.5rem",
+    "scale4": "2rem"
+  },
+  "layout": {
+    "containerMax": "1200px",
+    "columns": 12,
+    "gutter": {
+      "mobile": "0.75rem",
+      "tablet": "1rem",
+      "desktop": "1.5rem"
+    },
+    "radius": {
+      "sm": "6px",
+      "md": "12px"
+    }
+  }
+}

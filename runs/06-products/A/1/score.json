@@ -1,0 +1,47 @@
+{
+  "task": "06-products",
+  "size": "medium",
+  "arm": "A",
+  "run": 1,
+  "wall_seconds": 78.19848790000106,
+  "exit_code": 0,
+  "model": "gemini-helium-high",
+  "usage": {
+    "input_tokens": 58979,
+    "output_tokens": 11143,
+    "thinking_tokens": 2425,
+    "cache_read_tokens": 320306,
+    "total_tokens": 70122
+  },
+  "response_chars": 1782,
+  "skill_activated": true,
+  "passed": 5,
+  "total": 5,
+  "console_errors": 0,
+  "accessibility_violations": 0,
+  "loc": 289,
+  "files": 3,
+  "checks": [
+    {
+      "name": "behaviour",
+      "pass": true
+    },
+    {
+      "name": "layout-375",
+      "pass": true
+    },
+    {
+      "name": "layout-1280",
+      "pass": true
+    },
+    {
+      "name": "accessibility",
+      "pass": true
+    },
+    {
+      "name": "console",
+      "pass": true
+    }
+  ],
+  "evaluation_error": null
+}

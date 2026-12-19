@@ -1,0 +1,47 @@
+{
+  "task": "10-todo",
+  "size": "large",
+  "arm": "A",
+  "run": 3,
+  "wall_seconds": 113.53546609999466,
+  "exit_code": 0,
+  "model": "gemini-helium-high",
+  "usage": {
+    "input_tokens": 71654,
+    "output_tokens": 16892,
+    "thinking_tokens": 3793,
+    "cache_read_tokens": 448346,
+    "total_tokens": 88546
+  },
+  "response_chars": 2261,
+  "skill_activated": true,
+  "passed": 5,
+  "total": 5,
+  "console_errors": 0,
+  "accessibility_violations": 0,
+  "loc": 585,
+  "files": 3,
+  "checks": [
+    {
+      "name": "behaviour",
+      "pass": true
+    },
+    {
+      "name": "layout-375",
+      "pass": true
+    },
+    {
+      "name": "layout-1280",
+      "pass": true
+    },
+    {
+      "name": "accessibility",
+      "pass": true
+    },
+    {
+      "name": "console",
+      "pass": true
+    }
+  ],
+  "evaluation_error": null
+}

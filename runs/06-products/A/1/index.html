@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Catalog</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Product Catalog</h1>
+      <p class="subtitle">Browse items by category and sort by price.</p>
+    </header>
+
+    <main>
+      <section class="controls" aria-label="Catalog controls">
+        <div class="control-group">
+          <label for="category-select">Category</label>
+          <select id="category-select" name="category">
+            <option value="All" selected>All</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Lighting">Lighting</option>
+          </select>
+        </div>
+
+        <button id="sort-price-btn" class="btn-primary" type="button" aria-pressed="false">
+          Sort price
+        </button>
+      </section>
+
+      <section aria-label="Products">
+        <div id="product-list" class="product-grid"></div>
+        <p id="empty-message" class="empty-message" role="status" hidden>No products</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="projects.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-title" href="index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container site-main">
+    <h1>Projects</h1>
+    <p class="lead">Browse selected work or filter projects by name.</p>
+
+    <div class="search-field">
+      <label for="project-search">Search</label>
+      <input id="project-search" type="search" autocomplete="off" placeholder="Filter by project name">
+    </div>
+
+    <section class="grid-12" aria-label="Project list">
+      <article class="project-card" data-project-name="Atlas">
+        <h2>Atlas</h2>
+        <p>Interactive regional mapping interface focused on fast filtering and clear landmarks.</p>
+      </article>
+      <article class="project-card" data-project-name="Beacon">
+        <h2>Beacon</h2>
+        <p>Lightweight status dashboard that highlights service alerts and recent incident notes.</p>
+      </article>
+    </section>
+
+    <p id="no-matches" class="empty-state" role="status" aria-live="polite" hidden>No matches</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Portfolio</p>
+    </div>
+  </footer>
+</body>
+</html>

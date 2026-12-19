@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Budget Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand-lockup">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+            <rect width="28" height="28" rx="6" fill="currentColor" />
+            <rect x="7" y="15" width="3.5" height="6.5" rx="1" fill="#F2C94C" />
+            <rect x="12.25" y="10.5" width="3.5" height="11" rx="1" fill="#FFFFFF" />
+            <rect x="17.5" y="6.5" width="3.5" height="15" rx="1" fill="#FFFFFF" />
+          </svg>
+          <h1>Budget Planner</h1>
+        </div>
+        <p class="header-tagline">Track expenses and monitor your running total.</p>
+      </div>
+    </header>
+
+    <main class="container main-grid">
+      <section class="card form-card" aria-labelledby="add-expense-heading">
+        <h2 id="add-expense-heading" class="section-title">New entry</h2>
+        <form id="expense-form" class="expense-form" novalidate>
+          <div class="field-group">
+            <label for="item-input">Item</label>
+            <input
+              id="item-input"
+              name="item"
+              type="text"
+              autocomplete="off"
+              placeholder="e.g., Groceries"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="amount-input">Amount</label>
+            <div class="amount-wrapper">
+              <span class="currency-prefix" aria-hidden="true">$</span>
+              <input
+                id="amount-input"
+                name="amount"
+                type="number"
+                inputmode="decimal"
+                step="0.01"
+                placeholder="0.00"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Add expense</button>
+          </div>
+
+          <p id="error-message" class="error-message" role="alert" aria-live="assertive" hidden></p>
+        </form>
+      </section>
+
+      <section class="card summary-card" aria-labelledby="summary-heading">
+        <h2 id="summary-heading" class="summary-label">Total expenses</h2>
+        <p id="total" class="total-amount" aria-live="polite">$0.00</p>
+        <p id="entry-count" class="entry-count">0 items</p>
+      </section>
+
+      <section class="card ledger-card" aria-labelledby="expenses-heading">
+        <div class="ledger-header">
+          <h2 id="expenses-heading" class="section-title">Expenses</h2>
+        </div>
+
+        <ul id="expenses" class="expense-list" aria-label="Expenses"></ul>
+
+        <p id="empty-state" class="empty-state">No expenses added yet. Enter an item and positive amount to begin.</p>
+      </section>
+    </main>
+
+    <footer class="container site-footer">
+      <p>All entries stay local in this browser tab.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <main class="container layout" aria-labelledby="page-title">
+      <header class="intro">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="24" height="24" rx="6" stroke="#111111" stroke-width="2" />
+            <circle cx="19" cy="9" r="3" fill="#E76F51" />
+            <path d="M8 19L15 12" stroke="#111111" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span class="eyebrow">Direct Inquiry</span>
+        </div>
+
+        <h1 id="page-title">Contact Studio</h1>
+        <p class="lead">
+          Share your inquiry using the form. Entries are checked on submission and simulated locally in your browser.
+        </p>
+
+        <ul class="checklist" aria-label="Form requirements">
+          <li>
+            <span class="check-dot" aria-hidden="true"></span>
+            <span>Name required</span>
+          </li>
+          <li>
+            <span class="check-dot" aria-hidden="true"></span>
+            <span>Valid email address</span>
+          </li>
+          <li>
+            <span class="check-dot" aria-hidden="true"></span>
+            <span>Message of at least 10 characters</span>
+          </li>
+        </ul>
+      </header>
+
+      <section class="card" aria-label="Contact form">
+        <div
+          id="form-status"
+          class="status-banner"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <svg class="status-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.75" />
+            <path d="M6.5 10.25L8.75 12.5L13.5 7.75" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span id="form-status-text"></span>
+        </div>
+
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              aria-required="true"
+              aria-invalid="false"
+              aria-describedby="name-error"
+              placeholder="Your name"
+            />
+            <p id="name-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              aria-required="true"
+              aria-invalid="false"
+              aria-describedby="email-error"
+              placeholder="name@example.com"
+            />
+            <p id="email-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="message">Message</label>
+              <span id="message-count" class="char-count" aria-live="polite">0 / 10 min</span>
+            </div>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              aria-required="true"
+              aria-invalid="false"
+              aria-describedby="message-count message-error"
+              placeholder="Write at least 10 characters..."
+            ></textarea>
+            <p id="message-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <button type="submit" class="btn-primary">Send</button>
+          <p class="simulation-note">Local simulation only. No network requests are sent.</p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

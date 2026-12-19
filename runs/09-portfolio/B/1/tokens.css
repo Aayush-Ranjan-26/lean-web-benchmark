@@ -1,0 +1,51 @@
+:root {
+  /* Palette: Portfolio (clean, neutral) */
+  --color-primary: #111111;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #E76F51;
+  --color-accent-ink: #A83E24;
+  --color-accent-soft: #FBEAE5;
+  --color-bg: #F7F7F7;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EFEFEF;
+  --color-neutral: #595959;
+  --color-border: #DEDEDE;
+  --color-focus: #111111;
+
+  /* Typography */
+  --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size-base: 16px;
+  --text-h1: 2.25rem;
+  --text-h2: 1.5rem;
+  --text-h3: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --leading-heading: 1.15;
+  --leading-body: 1.55;
+
+  /* Spacing scale */
+  --scale-1: 0.5rem;
+  --scale-2: 1rem;
+  --scale-3: 1.5rem;
+  --scale-4: 2rem;
+
+  /* Layout */
+  --container-max: 1200px;
+  --gutter: 0.75rem;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --transition: 180ms ease;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 1rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --gutter: 1.5rem;
+  }
+}

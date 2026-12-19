@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio Home</title>
+  <meta name="description" content="A clean three-page portfolio featuring the Atlas and Beacon projects." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111111'/%3E%3Cpath d='M9 22L16 9l7 13' stroke='%23FFFFFF' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='20' r='2.5' fill='%23E76F51'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#111111" />
+          <path d="M9 22L16 9l7 13" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="16" cy="20" r="2.5" fill="#E76F51" />
+        </svg>
+        <span>Portfolio</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Open navigation menu"
+      >
+        <svg class="nav-toggle-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <nav id="primary-navigation" class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html" aria-current="page">Home</a></li>
+          <li><a class="nav-link" href="projects.html">Projects</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <section class="hero-card" aria-labelledby="page-heading">
+        <div class="grid-12" style="align-items: center;">
+          <div class="col-12 col-md-7 col-lg-7">
+            <p class="eyebrow">Selected Work</p>
+            <h1 id="page-heading">Portfolio Home</h1>
+            <p class="lead">
+              A minimal showcase of focused web projects built with clear typography,
+              structured layouts, and accessible interactions.
+            </p>
+            <div class="button-row">
+              <a class="btn-primary" href="projects.html">View Projects</a>
+              <a class="btn-secondary" href="about.html">About This Portfolio</a>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-5 col-lg-5">
+            <div class="hero-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 220" width="360" height="220" role="presentation">
+                <rect x="12" y="12" width="336" height="196" rx="10" fill="#FFFFFF" stroke="#DEDEDE" stroke-width="2" />
+                <line x1="12" y1="44" x2="348" y2="44" stroke="#DEDEDE" stroke-width="2" />
+                <circle cx="32" cy="28" r="4" fill="#111111" />
+                <circle cx="48" cy="28" r="4" fill="#595959" />
+                <circle cx="64" cy="28" r="4" fill="#E76F51" />
+                <rect x="32" y="68" width="136" height="12" rx="4" fill="#111111" />
+                <rect x="32" y="92" width="192" height="8" rx="4" fill="#595959" opacity="0.5" />
+                <rect x="32" y="108" width="156" height="8" rx="4" fill="#595959" opacity="0.35" />
+                <rect x="32" y="138" width="136" height="48" rx="6" fill="#F7F7F7" stroke="#DEDEDE" stroke-width="2" />
+                <circle cx="54" cy="162" r="10" fill="#E76F51" />
+                <rect x="74" y="152" width="72" height="8" rx="3" fill="#111111" />
+                <rect x="74" y="166" width="52" height="6" rx="3" fill="#595959" opacity="0.45" />
+                <rect x="184" y="138" width="144" height="48" rx="6" fill="#F7F7F7" stroke="#DEDEDE" stroke-width="2" />
+                <rect x="200" y="152" width="16" height="20" rx="3" fill="#111111" />
+                <rect x="228" y="152" width="76" height="8" rx="3" fill="#111111" />
+                <rect x="228" y="166" width="58" height="6" rx="3" fill="#595959" opacity="0.45" />
+                <rect x="260" y="68" width="68" height="52" rx="6" fill="#FBEAE5" stroke="#E76F51" stroke-width="2" />
+                <path d="M276 104L294 84l18 20" stroke="#111111" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="featured-heading">
+        <div class="section-head">
+          <h2 id="featured-heading">Featured Projects</h2>
+          <a class="text-link" href="projects.html">Search all projects</a>
+        </div>
+
+        <div class="grid-12">
+          <article class="card project-card col-12 col-md-6 col-lg-6">
+            <div class="project-media" aria-hidden="true">
+              <svg viewBox="0 0 400 200" width="400" height="200" role="presentation">
+                <rect x="40" y="20" width="320" height="160" rx="8" fill="#FFFFFF" stroke="#DEDEDE" stroke-width="2" />
+                <path d="M80 140 L145 85 L210 120 L275 65 L325 100" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="145" cy="85" r="7" fill="#FFFFFF" stroke="#111111" stroke-width="3" />
+                <circle cx="210" cy="120" r="7" fill="#E76F51" />
+                <circle cx="275" cy="65" r="7" fill="#FFFFFF" stroke="#111111" stroke-width="3" />
+                <line x1="60" y1="158" x2="340" y2="158" stroke="#DEDEDE" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">01</span>
+                <span class="tag">Navigation</span>
+              </div>
+              <h3>Atlas</h3>
+              <p>
+                A structured wayfinding and reference catalog designed for fast discovery,
+                readable hierarchy, and keyboard-friendly browsing.
+              </p>
+              <div class="project-footer">
+                <span>Web interface</span>
+                <a class="text-link" href="projects.html">Open in Projects</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card col-12 col-md-6 col-lg-6">
+            <div class="project-media" aria-hidden="true">
+              <svg viewBox="0 0 400 200" width="400" height="200" role="presentation">
+                <circle cx="200" cy="100" r="72" fill="none" stroke="#DEDEDE" stroke-width="2" />
+                <circle cx="200" cy="100" r="48" fill="none" stroke="#595959" stroke-width="2" stroke-dasharray="6 6" />
+                <circle cx="200" cy="100" r="24" fill="#FBEAE5" stroke="#E76F51" stroke-width="2.5" />
+                <circle cx="200" cy="100" r="8" fill="#111111" />
+                <line x1="200" y1="18" x2="200" y2="38" stroke="#111111" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="200" y1="162" x2="200" y2="182" stroke="#111111" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">02</span>
+                <span class="tag">Alerts</span>
+              </div>
+              <h3>Beacon</h3>
+              <p>
+                A status signal dashboard that surfaces key updates with high-contrast
+                indicators, concise summaries, and calm visual pacing.
+              </p>
+              <div class="project-footer">
+                <span>Status display</span>
+                <a class="text-link" href="projects.html">Open in Projects</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Portfolio — Built with plain HTML, CSS, and JavaScript.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

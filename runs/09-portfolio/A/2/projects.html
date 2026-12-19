@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="projects.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-brand" href="index.html">Portfolio</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container">
+      <h1>Projects</h1>
+      <p class="lead">Filter projects by name using the search field below.</p>
+      <div class="search-bar">
+        <label class="search-label" for="project-search">Search</label>
+        <input
+          class="search-input"
+          id="project-search"
+          name="search"
+          type="search"
+          autocomplete="off"
+          placeholder="Search projects"
+        >
+      </div>
+      <section class="grid" id="project-list" aria-label="Project list">
+        <article class="project-card">
+          <h2 class="project-title">Atlas</h2>
+          <p>A structured web interface focused on clear navigation and organized content.</p>
+        </article>
+        <article class="project-card">
+          <h2 class="project-title">Beacon</h2>
+          <p>A responsive web layout emphasizing readable typography and accessible controls.</p>
+        </article>
+        <p class="empty-state" id="no-matches" role="status" aria-live="polite" hidden>
+          No matches
+        </p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built with plain HTML, CSS, and JavaScript.</p>
+    </div>
+  </footer>
+</body>
+</html>

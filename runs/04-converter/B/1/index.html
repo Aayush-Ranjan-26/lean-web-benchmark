@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temperature Converter</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <section class="card" aria-labelledby="page-title">
+      <header class="card-header">
+        <div class="accent-rule" aria-hidden="true"></div>
+        <h1 id="page-title">Temperature Converter</h1>
+        <p class="subtitle">Convert degrees Celsius to Fahrenheit using <code>C × 9/5 + 32</code>.</p>
+      </header>
+
+      <form id="converter-form" class="converter-form" novalidate>
+        <div class="field">
+          <label for="celsius">Celsius</label>
+          <div class="input-group">
+            <input
+              id="celsius"
+              name="celsius"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="e.g. 25"
+              aria-describedby="error"
+            >
+            <span class="input-unit" aria-hidden="true">°C</span>
+          </div>
+        </div>
+
+        <button id="convert-button" class="btn-primary" type="submit">Convert</button>
+      </form>
+
+      <div class="feedback" aria-live="polite">
+        <p id="error" class="error-message" role="alert" hidden></p>
+        <div class="result-panel">
+          <span class="result-label">Fahrenheit</span>
+          <output id="result" for="celsius" class="result-value"></output>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

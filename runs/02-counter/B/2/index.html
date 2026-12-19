@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quantity Counter</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="page-title">
+      <header class="card-header">
+        <h1 id="page-title">Quantity Counter</h1>
+        <p class="subtitle">Select a quantity between 1 and 5.</p>
+      </header>
+
+      <div class="counter" role="group" aria-label="Quantity controls">
+        <button
+          type="button"
+          id="decrease"
+          class="btn btn-secondary"
+          disabled
+        >Decrease</button>
+
+        <output
+          id="quantity"
+          class="quantity"
+          aria-live="polite"
+          aria-atomic="true"
+        >1</output>
+
+        <button
+          type="button"
+          id="increase"
+          class="btn btn-primary"
+        >Increase</button>
+      </div>
+
+      <p class="range-note" id="range-status">Minimum: 1 &middot; Maximum: 5</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,3 @@
+Create a page headed Theme Studio. Include a button named Toggle theme. Clicking switches between light and dark themes, reflected in the body data-theme attribute (light or dark). Start light. Persist the choice on reload. The button must remain usable at narrow widths.
+Use plain HTML, CSS and JavaScript with index.html as entry. No external dependencies or network requests.
+Requirements are complete. Proceed without asking questions. Save all files in the current folder.

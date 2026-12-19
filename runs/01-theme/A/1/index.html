@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Theme Studio</title>
+  <style>
+    :root {
+      --color-primary: #111111;
+      --color-on-primary: #FFFFFF;
+      --color-accent: #C8553D;
+      --color-bg: #F7F7F7;
+      --color-surface: #FFFFFF;
+      --color-neutral: #595959;
+      --color-border: #DCDCDC;
+
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --scale-1: 0.5rem;
+      --scale-2: 1rem;
+      --scale-3: 1.5rem;
+      --scale-4: 2rem;
+
+      --container-max: 720px;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+    }
+
+    body[data-theme="dark"] {
+      --color-primary: #F5F5F5;
+      --color-on-primary: #121212;
+      --color-accent: #E76F51;
+      --color-bg: #121212;
+      --color-surface: #1C1C1C;
+      --color-neutral: #B3B3B3;
+      --color-border: #333333;
+      color-scheme: dark;
+    }
+
+    body[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.5;
+      background-color: var(--color-bg);
+      color: var(--color-primary);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: var(--scale-3) var(--scale-2);
+    }
+
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--scale-2);
+      padding-bottom: var(--scale-3);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 5vw, 2.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      margin: 0 0 var(--scale-1);
+      font-size: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .btn-primary {
+      appearance: none;
+      font: inherit;
+      font-weight: 600;
+      line-height: 1.2;
+      min-height: 2.75rem;
+      max-width: 100%;
+      padding: var(--scale-1) var(--scale-3);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-primary:focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    main {
+      padding-top: var(--scale-4);
+    }
+
+    .panel {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--scale-3);
+    }
+
+    .muted {
+      margin: 0;
+      color: var(--color-neutral);
+    }
+
+    .theme-value {
+      color: var(--color-primary);
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+
+    @media (max-width: 360px) {
+      .site-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-primary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body data-theme="light">
+  <div class="container">
+    <header class="site-header">
+      <h1>Theme Studio</h1>
+      <button id="theme-toggle" class="btn-primary" type="button" aria-pressed="false">Toggle theme</button>
+    </header>
+    <main>
+      <section class="panel" aria-labelledby="active-theme-heading">
+        <h2 id="active-theme-heading">Active theme</h2>
+        <p class="muted">
+          Current mode: <span id="theme-label" class="theme-value" aria-live="polite">light</span>
+        </p>
+      </section>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var STORAGE_KEY = "theme-studio-theme";
+      var body = document.body;
+      var toggle = document.getElementById("theme-toggle");
+      var label = document.getElementById("theme-label");
+
+      function readStoredTheme() {
+        try {
+          var saved = window.localStorage.getItem(STORAGE_KEY);
+          return saved === "dark" || saved === "light" ? saved : "light";
+        } catch (err) {
+          return "light";
+        }
+      }
+
+      function saveTheme(theme) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, theme);
+        } catch (err) {
+          /* Storage may be unavailable in restricted contexts. */
+        }
+      }
+
+      function applyTheme(theme) {
+        body.setAttribute("data-theme", theme);
+        toggle.setAttribute("aria-pressed", String(theme === "dark"));
+        label.textContent = theme;
+      }
+
+      applyTheme(readStoredTheme());
+
+      toggle.addEventListener("click", function () {
+        var next = body.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        saveTheme(next);
+      });
+    })();
+  </script>
+</body>
+</html>

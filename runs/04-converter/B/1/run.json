@@ -1,0 +1,18 @@
+{
+  "task": "04-converter",
+  "size": "small",
+  "arm": "B",
+  "run": 1,
+  "wall_seconds": 56.327574599999934,
+  "exit_code": 0,
+  "model": "gemini-helium-high",
+  "usage": {
+    "input_tokens": 52663,
+    "output_tokens": 8243,
+    "thinking_tokens": 3016,
+    "cache_read_tokens": 160743,
+    "total_tokens": 60906
+  },
+  "response_chars": 2166,
+  "skill_activated": false
+}

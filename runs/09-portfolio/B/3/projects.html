@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projects — Portfolio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <svg
+            class="brand-mark"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <rect width="24" height="24" rx="5" fill="#111111" />
+            <rect x="6" y="6" width="6" height="6" rx="1" fill="#ffffff" />
+            <rect x="13" y="13" width="5" height="5" rx="1" fill="#e76f51" />
+          </svg>
+          <span>Portfolio</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html" aria-current="page">Projects</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="container">
+      <div class="page-header">
+        <h1>Projects</h1>
+        <p class="lead">
+          Explore featured work below. Use search to filter projects by name.
+        </p>
+      </div>
+
+      <section aria-label="Project list">
+        <div class="search-bar">
+          <label class="search-label" for="project-search">Search</label>
+          <input
+            class="search-input"
+            type="search"
+            id="project-search"
+            name="search"
+            placeholder="Filter projects by name"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="grid" id="project-grid">
+          <article
+            class="card project-card col-12 col-md-6"
+            data-project-name="Atlas"
+          >
+            <div class="project-visual">
+              <svg
+                viewBox="0 0 320 180"
+                role="img"
+                aria-label="Abstract geometric grid illustration for Atlas"
+              >
+                <rect width="320" height="180" fill="#f7f7f7" />
+                <g stroke="#dcdcdc" stroke-width="1">
+                  <line x1="80" y1="0" x2="80" y2="180" />
+                  <line x1="160" y1="0" x2="160" y2="180" />
+                  <line x1="240" y1="0" x2="240" y2="180" />
+                  <line x1="0" y1="60" x2="320" y2="60" />
+                  <line x1="0" y1="120" x2="320" y2="120" />
+                </g>
+                <path
+                  d="M54 128 L124 86 L194 110 L264 52"
+                  fill="none"
+                  stroke="#111111"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="54" cy="128" r="6" fill="#111111" />
+                <circle cx="124" cy="86" r="6" fill="#111111" />
+                <circle cx="194" cy="110" r="6" fill="#111111" />
+                <circle cx="264" cy="52" r="8" fill="#e76f51" />
+              </svg>
+            </div>
+            <h2>Atlas</h2>
+            <p>
+              An interactive mapping and wayfinding tool built to organize
+              routes, landmarks, and location notes in a clear interface.
+            </p>
+            <ul class="tag-list" aria-label="Atlas categories">
+              <li class="tag">Mapping</li>
+              <li class="tag">Interface</li>
+            </ul>
+          </article>
+
+          <article
+            class="card project-card col-12 col-md-6"
+            data-project-name="Beacon"
+          >
+            <div class="project-visual">
+              <svg
+                viewBox="0 0 320 180"
+                role="img"
+                aria-label="Abstract signal pulse illustration for Beacon"
+              >
+                <rect width="320" height="180" fill="#f7f7f7" />
+                <circle
+                  cx="160"
+                  cy="90"
+                  r="62"
+                  fill="none"
+                  stroke="#dcdcdc"
+                  stroke-width="2"
+                />
+                <circle
+                  cx="160"
+                  cy="90"
+                  r="40"
+                  fill="none"
+                  stroke="#111111"
+                  stroke-width="2"
+                  stroke-dasharray="6 6"
+                />
+                <circle cx="160" cy="90" r="14" fill="#e76f51" />
+                <circle cx="160" cy="90" r="5" fill="#111111" />
+              </svg>
+            </div>
+            <h2>Beacon</h2>
+            <p>
+              A lightweight status and notification tracker designed to
+              highlight urgent updates and keep teams aligned without noise.
+            </p>
+            <ul class="tag-list" aria-label="Beacon categories">
+              <li class="tag">Status</li>
+              <li class="tag">Notifications</li>
+            </ul>
+          </article>
+        </div>
+
+        <p
+          class="empty-state"
+          id="no-matches"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          No matches
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="small">Portfolio — Plain HTML, CSS, and JavaScript.</p>
+        <p class="small">Built with zero external dependencies.</p>
+      </div>
+    </footer>
+
+    <script src="projects.js"></script>
+  </body>
+</html>

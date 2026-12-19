@@ -1,0 +1,18 @@
+{
+  "task": "09-portfolio",
+  "size": "large",
+  "arm": "A",
+  "run": 1,
+  "wall_seconds": 117.25092659999791,
+  "exit_code": 0,
+  "model": "gemini-helium-high",
+  "usage": {
+    "input_tokens": 74506,
+    "output_tokens": 15126,
+    "thinking_tokens": 4638,
+    "cache_read_tokens": 625880,
+    "total_tokens": 89632
+  },
+  "response_chars": 3161,
+  "skill_activated": true
+}

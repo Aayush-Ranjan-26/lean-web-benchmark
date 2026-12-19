@@ -1,0 +1,169 @@
+:root {
+  --color-primary: #0B3D2E;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #F5A623;
+  --color-bg: #FAFAF8;
+  --color-surface: #FFFFFF;
+  --color-neutral: #6B6B6B;
+  --color-border: #D9DBD7;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --scale-1: 0.5rem;
+  --scale-2: 1rem;
+  --scale-3: 1.5rem;
+  --scale-4: 2rem;
+  --container-max: 1200px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-primary);
+  background: var(--color-bg);
+}
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--scale-3) var(--scale-2);
+}
+
+.page-header {
+  margin-bottom: var(--scale-3);
+}
+
+h1 {
+  margin: 0 0 var(--scale-1);
+  font-size: 2.25rem;
+  line-height: 1.15;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--color-neutral);
+  font-size: 1rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--scale-2);
+  margin-bottom: var(--scale-3);
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--scale-1);
+}
+
+label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+select,
+.btn-primary {
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.25;
+  border-radius: var(--radius-sm);
+}
+
+select {
+  min-width: 11rem;
+  padding: var(--scale-1) var(--scale-2);
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.btn-primary {
+  padding: calc(var(--scale-1) + 0.125rem) var(--scale-3);
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary[aria-pressed="true"] {
+  box-shadow: inset 0 -3px 0 var(--color-accent);
+}
+
+select:focus-visible,
+.btn-primary:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--scale-2);
+}
+
+.product {
+  grid-column: span 12;
+  display: flex;
+  flex-direction: column;
+  gap: var(--scale-1);
+  padding: var(--scale-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.product-name {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+
+.product-category {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-neutral);
+}
+
+.product-price {
+  margin: var(--scale-1) 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.empty-message {
+  margin: var(--scale-3) 0 0;
+  padding: var(--scale-3);
+  text-align: center;
+  color: var(--color-neutral);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 768px) {
+  .product {
+    grid-column: span 6;
+  }
+}
+
+@media (min-width: 1024px) {
+  .product-grid {
+    gap: var(--scale-3);
+  }
+
+  .product {
+    grid-column: span 4;
+  }
+}

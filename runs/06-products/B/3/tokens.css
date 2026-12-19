@@ -1,0 +1,39 @@
+:root {
+  /* Colors — Warm Minimal E-commerce Palette */
+  --color-primary: #0B3D2E;
+  --color-primary-hover: #082D22;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #F5A623;
+  --color-bg: #FAFAF8;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F2F1EC;
+  --color-neutral: #6B6B6B;
+  --color-border: #E2E0D8;
+  --color-border-strong: #C9C6BC;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size-base: 1rem;
+  --font-size-h1: 2.25rem;
+  --font-size-h2: 1.5rem;
+  --font-size-h3: 1.125rem;
+  --font-size-small: 0.875rem;
+  --line-height-heading: 1.15;
+  --line-height-body: 1.5;
+
+  /* Spacing scale */
+  --scale-1: 0.5rem;
+  --scale-2: 1rem;
+  --scale-3: 1.5rem;
+  --scale-4: 2rem;
+
+  /* Layout */
+  --container-max: 1200px;
+  --grid-gutter-desktop: 1.5rem; /* 24px */
+  --grid-gutter-tablet: 1rem;    /* 16px */
+  --grid-gutter-mobile: 0.75rem; /* 12px */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --focus-ring: 3px solid var(--color-primary);
+  --focus-offset: 3px;
+}

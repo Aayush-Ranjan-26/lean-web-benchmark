@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Appointment Booking</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="booking-card" aria-labelledby="page-title">
+      <header class="card-header">
+        <div class="accent-bar" aria-hidden="true"></div>
+        <h1 id="page-title">Appointment Booking</h1>
+        <p class="subtitle">Choose an available time slot and enter your name to reserve it for this session.</p>
+      </header>
+
+      <form id="booking-form" novalidate>
+        <div class="field">
+          <label for="slot">Slot</label>
+          <div class="select-wrapper">
+            <select id="slot" name="slot">
+              <option value="">Choose</option>
+              <option value="09:00">09:00</option>
+              <option value="11:00">11:00</option>
+              <option value="15:00">15:00</option>
+            </select>
+            <svg class="select-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="name">Name</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            placeholder="Enter your name"
+          />
+        </div>
+
+        <button type="submit" class="btn-primary">Book</button>
+      </form>
+
+      <div id="feedback" class="feedback" hidden aria-live="polite"></div>
+
+      <section class="availability" aria-labelledby="availability-title">
+        <h2 id="availability-title">Today&rsquo;s Slots</h2>
+        <ul id="slot-list" class="slot-list">
+          <li class="slot-item" data-slot="09:00">
+            <span class="slot-time">09:00</span>
+            <span class="slot-status is-available">Available</span>
+          </li>
+          <li class="slot-item" data-slot="11:00">
+            <span class="slot-time">11:00</span>
+            <span class="slot-status is-available">Available</span>
+          </li>
+          <li class="slot-item" data-slot="15:00">
+            <span class="slot-time">15:00</span>
+            <span class="slot-status is-available">Available</span>
+          </li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

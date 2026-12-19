@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Temperature Converter</title>
+  <style>
+    :root {
+      --color-primary: #111111;
+      --color-on-primary: #ffffff;
+      --color-accent: #e76f51;
+      --color-bg: #f7f7f7;
+      --color-surface: #ffffff;
+      --color-neutral: #595959;
+      --color-border: #d9d9d9;
+      --color-error: #b42318;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --scale-1: 0.5rem;
+      --scale-2: 1rem;
+      --scale-3: 1.5rem;
+      --scale-4: 2rem;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: var(--scale-2);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--color-primary);
+      background: var(--color-bg);
+    }
+
+    main {
+      width: 100%;
+      max-width: 26rem;
+      padding: var(--scale-4);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+    }
+
+    h1 {
+      margin: 0 0 var(--scale-1);
+      font-size: 2.25rem;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 var(--scale-3);
+      font-size: 0.875rem;
+      color: var(--color-neutral);
+    }
+
+    form {
+      display: grid;
+      gap: var(--scale-2);
+    }
+
+    .field {
+      display: grid;
+      gap: var(--scale-1);
+    }
+
+    label {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.75rem var(--scale-2);
+      font: inherit;
+      color: var(--color-primary);
+      background: var(--color-surface);
+      border: 1px solid var(--color-neutral);
+      border-radius: var(--radius-sm);
+    }
+
+    input[aria-invalid="true"] {
+      border-color: var(--color-error);
+    }
+
+    button {
+      padding: 0.75rem 1.25rem;
+      font: inherit;
+      font-weight: 600;
+      color: var(--color-on-primary);
+      background: var(--color-primary);
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    .error {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-error);
+    }
+
+    .error:empty,
+    output:empty {
+      display: none;
+    }
+
+    output {
+      display: block;
+      margin-top: var(--scale-3);
+      padding: var(--scale-2);
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding: var(--scale-3);
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Temperature Converter</h1>
+    <p class="subtitle">Convert degrees Celsius to Fahrenheit.</p>
+
+    <form id="converter-form" novalidate>
+      <div class="field">
+        <label for="celsius">Celsius</label>
+        <input
+          id="celsius"
+          name="celsius"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          placeholder="e.g. 25"
+        />
+      </div>
+      <button type="submit">Convert</button>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+
+    <output id="result" for="celsius" aria-live="polite"></output>
+  </main>
+
+  <script>
+    const NUMERIC_RE = /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i;
+
+    const form = document.getElementById('converter-form');
+    const input = document.getElementById('celsius');
+    const result = document.getElementById('result');
+    const error = document.getElementById('error');
+
+    function celsiusToFahrenheit(raw) {
+      const trimmed = raw.trim();
+      if (!NUMERIC_RE.test(trimmed)) {
+        return null;
+      }
+      const celsius = Number(trimmed);
+      if (!Number.isFinite(celsius)) {
+        return null;
+      }
+      const fahrenheit = celsius * 9 / 5 + 32;
+      // Round away binary float noise like 98.60000000000001
+      const formatted = Number.isInteger(fahrenheit)
+        ? fahrenheit
+        : Number(fahrenheit.toPrecision(12));
+      return `${formatted}\u00b0F`;
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const converted = celsiusToFahrenheit(input.value);
+
+      if (converted === null) {
+        result.textContent = '';
+        error.textContent = 'Invalid input. Please enter a valid number.';
+        input.setAttribute('aria-invalid', 'true');
+        return;
+      }
+
+      error.textContent = '';
+      input.removeAttribute('aria-invalid');
+      result.textContent = converted;
+    });
+  </script>
+</body>
+</html>

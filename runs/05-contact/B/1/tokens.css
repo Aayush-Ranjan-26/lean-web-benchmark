@@ -1,0 +1,44 @@
+:root {
+  /* Portfolio palette (clean, neutral; WCAG AA verified) */
+  --color-primary: #111111;          /* 18.88:1 on Surface, 17.63:1 on Bg */
+  --color-primary-hover: #2B2B2B;    /* 14.16:1 with On-Primary */
+  --color-on-primary: #FFFFFF;
+  --color-accent: #E76F51;           /* Decorative only (3.09:1 on Surface) */
+  --color-accent-text: #B84228;      /* 5.46:1 on Surface */
+  --color-bg: #F7F7F7;
+  --color-surface: #FFFFFF;
+  --color-neutral: #595959;          /* 7.00:1 on Surface, 6.54:1 on Bg */
+  --color-border: #D4D4D4;
+  --color-border-strong: #737373;    /* 4.74:1 non-text border contrast */
+  --color-error: #B42318;            /* 6.57:1 on Surface, 6.05:1 on ErrorBg */
+  --color-error-bg: #FEF3F2;
+  --color-success: #0B3D2E;          /* 11.57:1 on SuccessBg */
+  --color-success-bg: #ECFDF3;
+
+  /* Typography (system fonts only — zero external requests) */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size-base: 16px;
+  --text-h1: 2.25rem;
+  --text-h2: 1.5rem;
+  --text-h3: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --leading-heading: 1.15;
+  --leading-body: 1.5;
+
+  /* Spacing scale */
+  --scale-1: 0.5rem;
+  --scale-2: 1rem;
+  --scale-3: 1.5rem;
+  --scale-4: 2rem;
+
+  /* Layout & radii */
+  --container-max: 1200px;
+  --grid-gap-mobile: 12px;
+  --grid-gap-tablet: 16px;
+  --grid-gap-desktop: 24px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --focus-ring: 3px solid var(--color-primary);
+  --shadow-card: 0 1px 2px rgba(17, 17, 17, 0.04), 0 8px 24px rgba(17, 17, 17, 0.05);
+}

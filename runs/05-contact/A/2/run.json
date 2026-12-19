@@ -1,0 +1,18 @@
+{
+  "task": "05-contact",
+  "size": "medium",
+  "arm": "A",
+  "run": 2,
+  "wall_seconds": 92.06907530000171,
+  "exit_code": 0,
+  "model": "gemini-helium-high",
+  "usage": {
+    "input_tokens": 62206,
+    "output_tokens": 12766,
+    "thinking_tokens": 3675,
+    "cache_read_tokens": 369245,
+    "total_tokens": 74972
+  },
+  "response_chars": 2674,
+  "skill_activated": true
+}

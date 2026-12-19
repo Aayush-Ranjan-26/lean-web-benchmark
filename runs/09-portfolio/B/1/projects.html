@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projects</title>
+  <meta name="description" content="Browse and search portfolio projects including Atlas and Beacon." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111111'/%3E%3Cpath d='M9 22L16 9l7 13' stroke='%23FFFFFF' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='20' r='2.5' fill='%23E76F51'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#111111" />
+          <path d="M9 22L16 9l7 13" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="16" cy="20" r="2.5" fill="#E76F51" />
+        </svg>
+        <span>Portfolio</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Open navigation menu"
+      >
+        <svg class="nav-toggle-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <nav id="primary-navigation" class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="projects.html" aria-current="page">Projects</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <header class="page-header">
+        <p class="eyebrow">Directory</p>
+        <h1>Projects</h1>
+        <p class="lead">
+          Explore the projects below. Use the search input to filter project cards by name.
+        </p>
+      </header>
+
+      <section class="search-bar" aria-label="Filter projects">
+        <label class="search-label" for="project-search">Search</label>
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+              <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <input
+              id="project-search"
+              class="search-input"
+              type="search"
+              name="search"
+              placeholder="Filter by name"
+              autocomplete="off"
+              aria-describedby="search-status"
+            />
+          </div>
+          <p id="search-status" class="search-status" aria-live="polite">2 projects shown</p>
+        </div>
+      </section>
+
+      <section aria-label="Project list">
+        <div class="grid-12" id="project-grid">
+          <article
+            class="card project-card col-12 col-md-6 col-lg-6"
+            data-project-card
+            data-project-name="Atlas"
+          >
+            <div class="project-media" aria-hidden="true">
+              <svg viewBox="0 0 400 200" width="400" height="200" role="presentation">
+                <rect x="40" y="20" width="320" height="160" rx="8" fill="#FFFFFF" stroke="#DEDEDE" stroke-width="2" />
+                <path d="M80 140 L145 85 L210 120 L275 65 L325 100" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="145" cy="85" r="7" fill="#FFFFFF" stroke="#111111" stroke-width="3" />
+                <circle cx="210" cy="120" r="7" fill="#E76F51" />
+                <circle cx="275" cy="65" r="7" fill="#FFFFFF" stroke="#111111" stroke-width="3" />
+                <line x1="60" y1="158" x2="340" y2="158" stroke="#DEDEDE" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">01</span>
+                <span class="tag">Navigation</span>
+              </div>
+              <h2>Atlas</h2>
+              <p>
+                A structured wayfinding and reference catalog designed for fast discovery,
+                readable hierarchy, and keyboard-friendly browsing across desktop and mobile
+                screens.
+              </p>
+              <div class="project-footer">
+                <span>Focus: Information Architecture</span>
+                <span>Responsive Web</span>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="card project-card col-12 col-md-6 col-lg-6"
+            data-project-card
+            data-project-name="Beacon"
+          >
+            <div class="project-media" aria-hidden="true">
+              <svg viewBox="0 0 400 200" width="400" height="200" role="presentation">
+                <circle cx="200" cy="100" r="72" fill="none" stroke="#DEDEDE" stroke-width="2" />
+                <circle cx="200" cy="100" r="48" fill="none" stroke="#595959" stroke-width="2" stroke-dasharray="6 6" />
+                <circle cx="200" cy="100" r="24" fill="#FBEAE5" stroke="#E76F51" stroke-width="2.5" />
+                <circle cx="200" cy="100" r="8" fill="#111111" />
+                <line x1="200" y1="18" x2="200" y2="38" stroke="#111111" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="200" y1="162" x2="200" y2="182" stroke="#111111" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">02</span>
+                <span class="tag">Alerts</span>
+              </div>
+              <h2>Beacon</h2>
+              <p>
+                A status signal dashboard that surfaces key updates with high-contrast
+                indicators, concise summaries, and calm visual pacing without unnecessary
+                visual clutter.
+              </p>
+              <div class="project-footer">
+                <span>Focus: Status Clarity</span>
+                <span>Responsive Web</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="no-matches" class="empty-state" role="status" aria-live="polite" hidden>
+          <p class="empty-state-title">No matches</p>
+          <p>Try searching for Atlas or Beacon, or clear the search field to show all projects.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Portfolio — Built with plain HTML, CSS, and JavaScript.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+:root {
+  /* Colors (Portfolio palette, WCAG AA adjusted neutral) */
+  --color-primary: #111111;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #E76F51;
+  --color-bg: #F7F7F7;
+  --color-surface: #FFFFFF;
+  --color-neutral: #595959;
+  --color-border: #E2E2E2;
+  --color-surface-hover: #F2F2F2;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size-base: 16px;
+  --font-size-h1: 2.25rem;
+  --font-size-h2: 1.5rem;
+  --font-size-h3: 1.125rem;
+  --font-size-body: 1rem;
+  --font-size-small: 0.875rem;
+  --line-height-heading: 1.15;
+  --line-height-body: 1.55;
+
+  /* Spacing scale */
+  --scale-1: 0.5rem;
+  --scale-2: 1rem;
+  --scale-3: 1.5rem;
+  --scale-4: 2rem;
+
+  /* Layout */
+  --container-max: 720px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  font-size: var(--font-size-base);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-primary);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--scale-4) var(--scale-2);
+}
+
+.page-header {
+  margin-bottom: var(--scale-4);
+}
+
+.page-title {
+  margin: 0 0 var(--scale-1);
+  font-size: var(--font-size-h1);
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+  letter-spacing: -0.025em;
+  color: var(--color-primary);
+}
+
+.page-subtitle {
+  margin: 0;
+  font-size: var(--font-size-body);
+  color: var(--color-neutral);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--scale-2);
+}
+
+.faq-item {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.faq-item:has(.faq-trigger[aria-expanded="true"]) {
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 16px rgba(17, 17, 17, 0.06);
+}
+
+.faq-heading {
+  margin: 0;
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--scale-2);
+  padding: var(--scale-3);
+  margin: 0;
+  background-color: transparent;
+  border: 0;
+  border-left: 4px solid transparent;
+  font-family: inherit;
+  font-size: var(--font-size-h3);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.faq-trigger:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.faq-trigger:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: -3px;
+}
+
+.faq-trigger[aria-expanded="true"] {
+  border-left-color: var(--color-accent);
+  background-color: var(--color-surface);
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-neutral);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.faq-trigger[aria-expanded="true"] .faq-icon {
+  transform: rotate(180deg);
+  color: var(--color-primary);
+}
+
+.faq-panel {
+  padding: 0 var(--scale-3) var(--scale-3) calc(var(--scale-3) + 4px);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-primary);
+}
+
+.faq-panel p {
+  margin: var(--scale-2) 0 0;
+  color: var(--color-neutral);
+}
+
+.faq-details {
+  margin: var(--scale-2) 0 0;
+  padding-left: var(--scale-3);
+  color: var(--color-neutral);
+}
+
+.faq-details li + li {
+  margin-top: var(--scale-1);
+}
+
+.faq-details strong {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.page-footer {
+  margin-top: var(--scale-4);
+  font-size: var(--font-size-small);
+  color: var(--color-neutral);
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding: calc(var(--scale-4) * 1.5) var(--scale-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item,
+  .faq-trigger,
+  .faq-icon {
+    transition: none;
+  }
+}

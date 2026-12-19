@@ -1,0 +1,47 @@
+{
+  "task": "04-converter",
+  "size": "small",
+  "arm": "A",
+  "run": 2,
+  "wall_seconds": 63.814106300000276,
+  "exit_code": 0,
+  "model": "gemini-helium-high",
+  "usage": {
+    "input_tokens": 52775,
+    "output_tokens": 10309,
+    "thinking_tokens": 3576,
+    "cache_read_tokens": 172656,
+    "total_tokens": 63084
+  },
+  "response_chars": 1873,
+  "skill_activated": true,
+  "passed": 5,
+  "total": 5,
+  "console_errors": 0,
+  "accessibility_violations": 0,
+  "loc": 270,
+  "files": 1,
+  "checks": [
+    {
+      "name": "behaviour",
+      "pass": true
+    },
+    {
+      "name": "layout-375",
+      "pass": true
+    },
+    {
+      "name": "layout-1280",
+      "pass": true
+    },
+    {
+      "name": "accessibility",
+      "pass": true
+    },
+    {
+      "name": "console",
+      "pass": true
+    }
+  ],
+  "evaluation_error": null
+}

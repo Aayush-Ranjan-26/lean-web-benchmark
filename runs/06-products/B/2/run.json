@@ -1,0 +1,18 @@
+{
+  "task": "06-products",
+  "size": "medium",
+  "arm": "B",
+  "run": 2,
+  "wall_seconds": 77.10307099999773,
+  "exit_code": 0,
+  "model": "gemini-helium-high",
+  "usage": {
+    "input_tokens": 62014,
+    "output_tokens": 11621,
+    "thinking_tokens": 3385,
+    "cache_read_tokens": 300790,
+    "total_tokens": 73635
+  },
+  "response_chars": 2111,
+  "skill_activated": false
+}

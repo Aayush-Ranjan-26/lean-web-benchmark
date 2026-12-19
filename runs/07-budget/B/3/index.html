@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Budget Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Budget Planner</h1>
+      <p class="subtitle">Track expenses and monitor your running total.</p>
+    </header>
+
+    <main>
+      <section class="card summary-card" aria-labelledby="total-label">
+        <span id="total-label" class="summary-label">Total expenses</span>
+        <output id="total" class="summary-total" aria-live="polite">$0.00</output>
+      </section>
+
+      <section class="card" aria-labelledby="add-expense-heading">
+        <h2 id="add-expense-heading" class="section-heading">New expense</h2>
+        <form id="expense-form" class="expense-form" novalidate>
+          <div class="field-group">
+            <label for="item-input">Item</label>
+            <input
+              id="item-input"
+              name="item"
+              type="text"
+              autocomplete="off"
+              placeholder="e.g. Groceries"
+              aria-describedby="form-error"
+            />
+          </div>
+
+          <div class="field-group field-amount">
+            <label for="amount-input">Amount</label>
+            <input
+              id="amount-input"
+              name="amount"
+              type="number"
+              step="0.01"
+              inputmode="decimal"
+              placeholder="0.00"
+              aria-describedby="form-error"
+            />
+          </div>
+
+          <button type="submit" class="btn-primary">Add expense</button>
+        </form>
+
+        <p id="form-error" class="form-error" role="alert" aria-live="assertive" hidden></p>
+      </section>
+
+      <section class="card" aria-labelledby="expenses-heading">
+        <h2 id="expenses-heading" class="section-heading">Expenses</h2>
+        <p id="empty-state" class="empty-state">No expenses added yet.</p>
+        <ul id="expenses" class="expense-list" aria-live="polite"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

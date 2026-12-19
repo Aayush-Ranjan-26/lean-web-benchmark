@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Appointment Booking</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <p class="eyebrow">Session Schedule</p>
+      <h1>Appointment Booking</h1>
+      <p class="subtitle">Select an available time slot and enter your name to reserve.</p>
+    </header>
+
+    <main class="layout">
+      <section class="card booking-card" aria-labelledby="booking-heading">
+        <h2 id="booking-heading" class="section-title">Reserve a slot</h2>
+
+        <form id="booking-form" class="form" novalidate>
+          <div class="field">
+            <label for="slot">Slot</label>
+            <div class="select-wrap">
+              <select id="slot" name="slot" aria-required="true">
+                <option value="">Choose</option>
+                <option value="09:00">09:00</option>
+                <option value="11:00">11:00</option>
+                <option value="15:00">15:00</option>
+              </select>
+              <svg class="select-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="name">Name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              aria-required="true"
+              placeholder="Enter your name"
+            />
+          </div>
+
+          <button type="submit" id="book-btn" class="btn-primary">Book</button>
+
+          <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+        </form>
+      </section>
+
+      <aside class="card availability-card" aria-labelledby="availability-heading">
+        <div class="availability-header">
+          <h2 id="availability-heading" class="section-title">Slots</h2>
+          <span id="availability-count" class="count-badge">3 available</span>
+        </div>
+
+        <ul id="slot-list" class="slot-list">
+          <li>
+            <button type="button" class="slot-item" data-slot="09:00" aria-label="Select slot 09:00">
+              <span class="slot-time">09:00</span>
+              <span class="slot-meta">Available</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="slot-item" data-slot="11:00" aria-label="Select slot 11:00">
+              <span class="slot-time">11:00</span>
+              <span class="slot-meta">Available</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="slot-item" data-slot="15:00" aria-label="Select slot 15:00">
+              <span class="slot-time">15:00</span>
+              <span class="slot-meta">Available</span>
+            </button>
+          </li>
+        </ul>
+
+        <p id="availability-note" class="availability-note">
+          Each slot can be booked once during the current session.
+        </p>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>

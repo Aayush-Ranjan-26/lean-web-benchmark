@@ -1,0 +1,18 @@
+{
+  "task": "08-booking",
+  "size": "medium",
+  "arm": "B",
+  "run": 1,
+  "wall_seconds": 94.57263209999655,
+  "exit_code": 0,
+  "model": "gemini-helium-high",
+  "usage": {
+    "input_tokens": 62769,
+    "output_tokens": 16196,
+    "thinking_tokens": 5180,
+    "cache_read_tokens": 358795,
+    "total_tokens": 78965
+  },
+  "response_chars": 2362,
+  "skill_activated": false
+}

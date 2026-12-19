@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Theme Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111111'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23E76F51'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="light">
+  <script>
+    (function () {
+      try {
+        if (window.localStorage.getItem("theme-studio-theme") === "dark") {
+          document.body.setAttribute("data-theme", "dark");
+        }
+      } catch (_err) {
+        // Keep default light theme when storage is unavailable.
+      }
+    })();
+  </script>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1 class="site-title">Theme Studio</h1>
+      </div>
+      <button type="button" id="theme-toggle" class="btn-toggle" aria-pressed="false">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <span>Toggle theme</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container site-main">
+    <section class="intro-section" aria-label="Active theme status">
+      <div class="status-row" role="status" aria-live="polite">
+        <span class="status-badge">
+          Active theme: <span id="active-theme-label" class="status-accent">Light</span>
+        </span>
+        <code id="data-theme-readout" class="status-attr">data-theme="light"</code>
+      </div>
+      <p class="intro-copy">
+        Switch between light and dark surface palettes to verify spacing, contrast, and typography. Your selected theme is stored locally and restored on reload.
+      </p>
+    </section>
+
+    <section class="section-block" aria-labelledby="palette-heading">
+      <div class="section-header">
+        <h2 id="palette-heading">Color Tokens</h2>
+        <p class="section-subtitle">Monochrome base with a warm terra accent across both themes.</p>
+      </div>
+      <div class="swatch-grid">
+        <article class="swatch-card">
+          <div class="swatch-chip" style="background-color: var(--color-primary);"></div>
+          <div class="swatch-meta">
+            <h3 class="swatch-name">Primary</h3>
+            <code class="swatch-hex" data-token-hex="--color-primary">#111111</code>
+          </div>
+          <code class="swatch-token">--color-primary</code>
+        </article>
+
+        <article class="swatch-card">
+          <div class="swatch-chip" style="background-color: var(--color-on-primary);"></div>
+          <div class="swatch-meta">
+            <h3 class="swatch-name">On Primary</h3>
+            <code class="swatch-hex" data-token-hex="--color-on-primary">#FFFFFF</code>
+          </div>
+          <code class="swatch-token">--color-on-primary</code>
+        </article>
+
+        <article class="swatch-card">
+          <div class="swatch-chip" style="background-color: var(--color-accent);"></div>
+          <div class="swatch-meta">
+            <h3 class="swatch-name">Accent</h3>
+            <code class="swatch-hex" data-token-hex="--color-accent">#E76F51</code>
+          </div>
+          <code class="swatch-token">--color-accent</code>
+        </article>
+
+        <article class="swatch-card">
+          <div class="swatch-chip" style="background-color: var(--color-bg);"></div>
+          <div class="swatch-meta">
+            <h3 class="swatch-name">Background</h3>
+            <code class="swatch-hex" data-token-hex="--color-bg">#F7F7F7</code>
+          </div>
+          <code class="swatch-token">--color-bg</code>
+        </article>
+
+        <article class="swatch-card">
+          <div class="swatch-chip" style="background-color: var(--color-surface);"></div>
+          <div class="swatch-meta">
+            <h3 class="swatch-name">Surface</h3>
+            <code class="swatch-hex" data-token-hex="--color-surface">#FFFFFF</code>
+          </div>
+          <code class="swatch-token">--color-surface</code>
+        </article>
+
+        <article class="swatch-card">
+          <div class="swatch-chip" style="background-color: var(--color-neutral);"></div>
+          <div class="swatch-meta">
+            <h3 class="swatch-name">Neutral</h3>
+            <code class="swatch-hex" data-token-hex="--color-neutral">#595959</code>
+          </div>
+          <code class="swatch-token">--color-neutral</code>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="preview-heading">
+      <div class="section-header">
+        <h2 id="preview-heading">Surface &amp; Typography Preview</h2>
+        <p class="section-subtitle">Check hierarchy, borders, and focus outlines against the active surface.</p>
+      </div>
+      <div class="preview-grid">
+        <article class="surface-card">
+          <h3>Type Scale</h3>
+          <div class="type-samples">
+            <div class="type-row">
+              <span class="type-meta">H2 · 1.5rem / 1.2</span>
+              <p style="font-size: var(--text-h2); line-height: 1.2; font-weight: 600;">Structured clarity</p>
+            </div>
+            <div class="type-row">
+              <span class="type-meta">H3 · 1.125rem / 1.2</span>
+              <p style="font-size: var(--text-h3); line-height: 1.2; font-weight: 600;">Balanced spacing scale</p>
+            </div>
+            <div class="type-row">
+              <span class="type-meta">Body · 1rem / 1.5</span>
+              <p class="sample-body">Consistent contrast keeps body copy legible across bright and dim environments.</p>
+            </div>
+            <div class="type-row">
+              <span class="type-meta">Small · 0.875rem / 1.4</span>
+              <p class="sample-small">Helper text uses the neutral token with AA contrast or higher.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface-card">
+          <h3>Control States</h3>
+          <div class="control-stack">
+            <div class="field-group">
+              <label class="field-label" for="sample-note">Sample note</label>
+              <input id="sample-note" class="sample-input" type="text" placeholder="Tab here to inspect focus ring" />
+            </div>
+            <div class="button-row">
+              <button type="button" class="btn-primary">Primary style</button>
+              <button type="button" class="btn-secondary">Secondary style</button>
+            </div>
+            <p class="control-note">
+              Interactive elements use a 3px focus-visible outline and a minimum 2.75rem touch height.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-text">Theme Studio · Local persistence via browser storage · No external dependencies.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

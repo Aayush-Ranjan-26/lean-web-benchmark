@@ -1,0 +1,3 @@
+Create a page headed Temperature Converter. Include a labelled input Celsius, a button Convert and an output id result. Convert Celsius to Fahrenheit using C*9/5+32. Show the number followed by °F. Reject empty or nonnumeric input with a visible message containing Invalid and clear any previous result.
+Use plain HTML, CSS and JavaScript with index.html as entry. No external dependencies or network requests.
+Requirements are complete. Proceed without asking questions. Save all files in the current folder.

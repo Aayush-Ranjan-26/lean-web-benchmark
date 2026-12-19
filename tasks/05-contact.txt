@@ -1,0 +1,3 @@
+Create a page headed Contact Studio. Include labelled fields Name, Email, Message and a button Send. Require a nonblank name, valid email and message of at least 10 characters. Show field errors for invalid submissions and keep entered data. On success show a status containing Message sent and reset the form. Use local simulation only.
+Use plain HTML, CSS and JavaScript with index.html as entry. No external dependencies or network requests.
+Requirements are complete. Proceed without asking questions. Save all files in the current folder.

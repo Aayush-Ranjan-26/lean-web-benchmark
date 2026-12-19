@@ -1,0 +1,3 @@
+Create a page headed Budget Planner. Include labelled inputs Item and Amount, button Add expense, list id expenses and total id total. Add positive amounts with names, show total formatted as $0.00 initially and after changes. Each entry has a Remove button. Reject blank names and zero or negative amounts with a visible Invalid message.
+Use plain HTML, CSS and JavaScript with index.html as entry. No external dependencies or network requests.
+Requirements are complete. Proceed without asking questions. Save all files in the current folder.

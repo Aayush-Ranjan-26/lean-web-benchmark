@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Task Workspace</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to tasks</a>
+
+  <div class="page">
+    <header class="site-header">
+      <h1>Task Workspace</h1>
+      <p class="subtitle">Organize active work, track completion, and keep focus locally.</p>
+    </header>
+
+    <main id="main-content" class="workspace">
+      <section class="panel panel-composer">
+        <form id="task-form" class="task-form" novalidate>
+          <div class="field">
+            <label for="task-input">Task</label>
+            <div class="input-row">
+              <input
+                id="task-input"
+                name="task"
+                type="text"
+                autocomplete="off"
+                placeholder="Write a clear, actionable task"
+                aria-invalid="false"
+              />
+              <button type="submit" class="btn-primary">Add task</button>
+            </div>
+            <p id="task-error" class="error-message" role="alert" aria-live="assertive" hidden></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel panel-list">
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Filters">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+            <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+          </div>
+          <p id="remaining" class="remaining" aria-live="polite">0 remaining</p>
+        </div>
+
+        <ul id="tasks" class="task-list"></ul>
+
+        <p id="empty-state" class="empty-state" hidden></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Saved automatically in local browser storage.</p>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

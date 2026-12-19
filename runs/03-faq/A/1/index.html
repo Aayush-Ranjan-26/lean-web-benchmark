@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FAQ</title>
+  <style>
+    :root {
+      --color-primary: #111111;
+      --color-on-primary: #ffffff;
+      --color-accent: #e76f51;
+      --color-bg: #f7f7f7;
+      --color-surface: #ffffff;
+      --color-neutral: #595959;
+      --color-border: #dcdcdc;
+
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --scale-1: 0.5rem;
+      --scale-2: 1rem;
+      --scale-3: 1.5rem;
+      --scale-4: 2rem;
+
+      --container-max: 1200px;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--color-primary);
+      background-color: var(--color-bg);
+    }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: var(--scale-4) var(--scale-2);
+    }
+
+    .faq {
+      max-width: 44rem;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 var(--scale-3);
+      font-size: 2.25rem;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: var(--scale-2);
+    }
+
+    .faq-item {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-heading {
+      margin: 0;
+      font-size: 1.125rem;
+      line-height: 1.2;
+    }
+
+    .faq-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: var(--scale-2) var(--scale-3);
+      border: 0;
+      border-left: 4px solid transparent;
+      background-color: var(--color-surface);
+      color: var(--color-primary);
+      font-family: inherit;
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .faq-trigger:hover {
+      background-color: var(--color-bg);
+    }
+
+    .faq-trigger:focus-visible {
+      outline: 3px solid var(--color-primary);
+      outline-offset: -3px;
+    }
+
+    .faq-trigger[aria-expanded="true"] {
+      border-left-color: var(--color-accent);
+    }
+
+    .faq-icon {
+      flex-shrink: 0;
+      width: var(--scale-2);
+      height: var(--scale-2);
+      margin-left: var(--scale-2);
+      position: relative;
+    }
+
+    .faq-icon::before,
+    .faq-icon::after {
+      content: "";
+      position: absolute;
+      background-color: var(--color-primary);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .faq-icon::before {
+      width: 0.875rem;
+      height: 2px;
+    }
+
+    .faq-icon::after {
+      width: 2px;
+      height: 0.875rem;
+    }
+
+    .faq-trigger[aria-expanded="true"] .faq-icon::after {
+      display: none;
+    }
+
+    .faq-panel {
+      padding: 0 var(--scale-3) var(--scale-3);
+      border-top: 1px solid var(--color-border);
+      color: var(--color-neutral);
+      line-height: 1.6;
+    }
+
+    .faq-panel p {
+      margin: var(--scale-2) 0 0;
+    }
+
+    .faq-panel[hidden] {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: var(--scale-4) var(--scale-3);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="faq" aria-labelledby="faq-title">
+      <h1 id="faq-title">FAQ</h1>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <h2 class="faq-heading">
+            <button
+              type="button"
+              id="shipping-button"
+              class="faq-trigger"
+              aria-expanded="false"
+              aria-controls="shipping"
+            >
+              <span>Shipping</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div
+            id="shipping"
+            class="faq-panel"
+            role="region"
+            aria-labelledby="shipping-button"
+            hidden
+          >
+            <p>
+              Orders are processed on business days and dispatched with a tracking link sent by
+              email once the carrier collects your parcel.
+            </p>
+            <p>
+              Standard and expedited delivery options are shown at checkout based on your
+              destination. Please double-check your delivery address before placing an order, as
+              changes cannot be guaranteed after dispatch.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h2 class="faq-heading">
+            <button
+              type="button"
+              id="returns-button"
+              class="faq-trigger"
+              aria-expanded="false"
+              aria-controls="returns"
+            >
+              <span>Returns</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div
+            id="returns"
+            class="faq-panel"
+            role="region"
+            aria-labelledby="returns-button"
+            hidden
+          >
+            <p>
+              Unworn, unused items in their original packaging may be requested for return. Keep
+              your order confirmation and proof of postage until the return is received.
+            </p>
+            <p>
+              Approved refunds are issued to the original payment method after the returned item is
+              inspected. Exchanges and final-sale exclusions depend on the terms shown at checkout.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const triggers = Array.from(document.querySelectorAll(".faq-trigger"));
+
+    function setPanelState(button, expanded) {
+      const panelId = button.getAttribute("aria-controls");
+      const panel = panelId ? document.getElementById(panelId) : null;
+      button.setAttribute("aria-expanded", String(expanded));
+      if (panel) {
+        panel.hidden = !expanded;
+      }
+    }
+
+    triggers.forEach((button) => {
+      button.addEventListener("click", () => {
+        const willOpen = button.getAttribute("aria-expanded") !== "true";
+        triggers.forEach((other) => {
+          setPanelState(other, other === button && willOpen);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

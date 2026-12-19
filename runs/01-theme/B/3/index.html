@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Theme Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body data-theme="light">
+  <script>
+    (function () {
+      try {
+        var saved = window.localStorage.getItem("theme-studio-theme");
+        if (saved === "light" || saved === "dark") {
+          document.body.setAttribute("data-theme", saved);
+        }
+      } catch (e) {
+        // Storage unavailable; keep default light theme.
+      }
+    })();
+  </script>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <h1 class="site-title">Theme Studio</h1>
+      </div>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="btn-primary theme-toggle"
+        aria-pressed="false"
+      >
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span class="btn-label">Toggle theme</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="intro" aria-labelledby="intro-heading">
+      <div class="intro-copy">
+        <p class="eyebrow">Minimal Color &amp; Token Inspector</p>
+        <h2 id="intro-heading" class="section-heading-lg">Light and dark surfaces, tuned for clarity.</h2>
+        <p class="lead">
+          Switch themes using the control in the header. Your selection updates
+          <code>body[data-theme]</code> immediately and persists across page reloads.
+        </p>
+      </div>
+      <div class="status-panel" role="status" aria-live="polite">
+        <div class="status-row">
+          <span class="status-label">Active theme</span>
+          <span class="status-value" id="theme-status">light</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">DOM attribute</span>
+          <code class="status-code" id="attr-status">data-theme="light"</code>
+        </div>
+        <div class="status-row">
+          <span class="status-label">Persistence</span>
+          <span class="status-value" id="storage-status">localStorage</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio-section" aria-labelledby="palette-heading">
+      <div class="section-header">
+        <h2 id="palette-heading">Color tokens</h2>
+        <p class="section-note">Live CSS custom properties and WCAG AA contrast ratios.</p>
+      </div>
+      <div class="grid swatch-grid" id="swatch-grid">
+        <article class="swatch-card" data-token="--color-primary" data-pair="--color-on-primary">
+          <div class="swatch-chip swatch-primary" aria-hidden="true"></div>
+          <div class="swatch-meta">
+            <h3 class="swatch-name">Primary</h3>
+            <code class="swatch-var">--color-primary</code>
+            <div class="swatch-values">
+              <span class="swatch-hex" data-role="hex">#111111</span>
+              <span class="swatch-contrast" data-role="contrast"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="swatch-card" data-token="--color-on-primary" data-pair="--color-primary">
+          <div class="swatch-chip swatch-on-primary" aria-hidden="true"></div>
+          <div class="swatch-meta">
+            <h3 class="swatch-name">On-Primary</h3>
+            <code class="swatch-var">--color-on-primary</code>
+            <div class="swatch-values">
+              <span class="swatch-hex" data-role="hex">#FFFFFF</span>
+              <span class="swatch-contrast" data-role="contrast"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="swatch-card" data-token="--color-accent" data-pair="--color-surface">
+          <div class="swatch-chip swatch-accent" aria-hidden="true"></div>
+          <div class="swatch-meta">
+            <h3 class="swatch-name">Accent</h3>
+            <code class="swatch-var">--color-accent</code>
+            <div class="swatch-values">
+              <span class="swatch-hex" data-role="hex">#B8472F</span>
+              <span class="swatch-contrast" data-role="contrast"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="swatch-card" data-token="--color-bg" data-pair="--color-primary">
+          <div class="swatch-chip swatch-bg" aria-hidden="true"></div>
+          <div class="swatch-meta">
+            <h3 class="swatch-name">Background</h3>
+            <code class="swatch-var">--color-bg</code>
+            <div class="swatch-values">
+              <span class="swatch-hex" data-role="hex">#F7F7F7</span>
+              <span class="swatch-contrast" data-role="contrast"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="swatch-card" data-token="--color-surface" data-pair="--color-primary">
+          <div class="swatch-chip swatch-surface" aria-hidden="true"></div>
+          <div class="swatch-meta">
+            <h3 class="swatch-name">Surface</h3>
+            <code class="swatch-var">--color-surface</code>
+            <div class="swatch-values">
+              <span class="swatch-hex" data-role="hex">#FFFFFF</span>
+              <span class="swatch-contrast" data-role="contrast"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="swatch-card" data-token="--color-neutral" data-pair="--color-surface">
+          <div class="swatch-chip swatch-neutral" aria-hidden="true"></div>
+          <div class="swatch-meta">
+            <h3 class="swatch-name">Neutral</h3>
+            <code class="swatch-var">--color-neutral</code>
+            <div class="swatch-values">
+              <span class="swatch-hex" data-role="hex">#595959</span>
+              <span class="swatch-contrast" data-role="contrast"></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="studio-section" aria-labelledby="preview-heading">
+      <div class="section-header">
+        <h2 id="preview-heading">Typography &amp; controls</h2>
+        <p class="section-note">System sans stack with a rem-based type scale and 3px focus ring.</p>
+      </div>
+      <div class="grid preview-grid">
+        <article class="surface-card preview-type">
+          <h3>Type hierarchy</h3>
+          <p class="type-sample-xl">Display 2.25rem</p>
+          <p class="type-sample-md">Section heading 1.5rem</p>
+          <p class="type-sample-sm">
+            Body copy sits at 1rem with a 1.55 line height for comfortable reading in both
+            light and dark themes.
+          </p>
+          <p class="type-caption">Small meta text · 0.875rem</p>
+        </article>
+
+        <article class="surface-card preview-controls">
+          <h3>Interactive sample</h3>
+          <div class="field-group">
+            <label for="sample-note" class="field-label">Preview label</label>
+            <input
+              id="sample-note"
+              type="text"
+              class="text-input"
+              value="Restrained neutral surface"
+              autocomplete="off"
+            />
+          </div>
+          <div class="control-actions">
+            <button type="button" class="btn-secondary" id="copy-tokens">Copy CSS tokens</button>
+            <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Theme Studio · Plain HTML, CSS &amp; JavaScript</p>
+      <p>No external dependencies or network requests.</p>
+    </div>
+  </footer>
+</body>
+</html>

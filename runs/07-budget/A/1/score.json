@@ -1,0 +1,47 @@
+{
+  "task": "07-budget",
+  "size": "medium",
+  "arm": "A",
+  "run": 1,
+  "wall_seconds": 64.18052100000205,
+  "exit_code": 0,
+  "model": "gemini-helium-high",
+  "usage": {
+    "input_tokens": 54416,
+    "output_tokens": 9785,
+    "thinking_tokens": 2489,
+    "cache_read_tokens": 220141,
+    "total_tokens": 64201
+  },
+  "response_chars": 2371,
+  "skill_activated": true,
+  "passed": 5,
+  "total": 5,
+  "console_errors": 0,
+  "accessibility_violations": 0,
+  "loc": 407,
+  "files": 3,
+  "checks": [
+    {
+      "name": "behaviour",
+      "pass": true
+    },
+    {
+      "name": "layout-375",
+      "pass": true
+    },
+    {
+      "name": "layout-1280",
+      "pass": true
+    },
+    {
+      "name": "accessibility",
+      "pass": true
+    },
+    {
+      "name": "console",
+      "pass": true
+    }
+  ],
+  "evaluation_error": null
+}

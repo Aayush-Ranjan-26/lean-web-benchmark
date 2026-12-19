@@ -1,0 +1,18 @@
+{
+  "task": "07-budget",
+  "size": "medium",
+  "arm": "B",
+  "run": 1,
+  "wall_seconds": 98.73894360000122,
+  "exit_code": 0,
+  "model": "gemini-helium-high",
+  "usage": {
+    "input_tokens": 62904,
+    "output_tokens": 14057,
+    "thinking_tokens": 3591,
+    "cache_read_tokens": 310087,
+    "total_tokens": 76961
+  },
+  "response_chars": 2265,
+  "skill_activated": false
+}

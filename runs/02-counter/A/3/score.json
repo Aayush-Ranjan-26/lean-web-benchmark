@@ -1,0 +1,47 @@
+{
+  "task": "02-counter",
+  "size": "small",
+  "arm": "A",
+  "run": 3,
+  "wall_seconds": 73.21590989999822,
+  "exit_code": 0,
+  "model": "gemini-helium-high",
+  "usage": {
+    "input_tokens": 58781,
+    "output_tokens": 8153,
+    "thinking_tokens": 2361,
+    "cache_read_tokens": 298818,
+    "total_tokens": 66934
+  },
+  "response_chars": 1139,
+  "skill_activated": true,
+  "passed": 5,
+  "total": 5,
+  "console_errors": 0,
+  "accessibility_violations": 0,
+  "loc": 144,
+  "files": 1,
+  "checks": [
+    {
+      "name": "behaviour",
+      "pass": true
+    },
+    {
+      "name": "layout-375",
+      "pass": true
+    },
+    {
+      "name": "layout-1280",
+      "pass": true
+    },
+    {
+      "name": "accessibility",
+      "pass": true
+    },
+    {
+      "name": "console",
+      "pass": true
+    }
+  ],
+  "evaluation_error": null
+}

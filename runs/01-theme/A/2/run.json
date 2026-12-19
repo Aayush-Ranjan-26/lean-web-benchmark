@@ -1,0 +1,18 @@
+{
+  "task": "01-theme",
+  "size": "small",
+  "arm": "A",
+  "run": 2,
+  "wall_seconds": 92.74888110000029,
+  "exit_code": 0,
+  "model": "gemini-helium-high",
+  "usage": {
+    "input_tokens": 56429,
+    "output_tokens": 12693,
+    "thinking_tokens": 3271,
+    "cache_read_tokens": 220241,
+    "total_tokens": 69122
+  },
+  "response_chars": 1332,
+  "skill_activated": true
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Temperature Converter</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <section class="converter-card" aria-labelledby="page-title">
+      <h1 id="page-title">Temperature Converter</h1>
+      <p class="subtitle">Convert a temperature from Celsius to Fahrenheit.</p>
+
+      <form id="converter-form" novalidate>
+        <div class="field">
+          <label for="celsius">Celsius</label>
+          <input
+            id="celsius"
+            name="celsius"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            placeholder="e.g., 25"
+            aria-describedby="error-message"
+          />
+          <p id="error-message" class="error-message" role="alert" aria-live="assertive" hidden></p>
+        </div>
+
+        <button type="submit" class="btn-primary">Convert</button>
+      </form>
+
+      <div class="result-panel">
+        <span class="result-label">Fahrenheit</span>
+        <output id="result" class="result-value" for="celsius" aria-live="polite"></output>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

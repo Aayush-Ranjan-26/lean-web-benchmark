@@ -1,0 +1,3 @@
+Create a page headed Product Catalog. Show products Canvas Bag (Accessories, $24), Desk Lamp (Lighting, $48), Travel Mug (Accessories, $18). Provide a labelled Category select with All, Accessories, Lighting and a button Sort price. Product cards must have class product. Filter by category and sort ascending by price when requested. Show a visible message No products for an empty result if applicable. Default All.
+Use plain HTML, CSS and JavaScript with index.html as entry. No external dependencies or network requests.
+Requirements are complete. Proceed without asking questions. Save all files in the current folder.

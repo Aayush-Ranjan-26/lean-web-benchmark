@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Catalog</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <p class="eyebrow">Storefront</p>
+      <h1>Product Catalog</h1>
+      <p class="subtitle">Browse everyday essentials by category or order by price.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-label="Catalog filters and sorting">
+      <div class="controls-group">
+        <div class="control-field">
+          <label class="control-label" for="category-select">Category</label>
+          <select class="control-select" id="category-select" name="category">
+            <option value="All" selected>All</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Lighting">Lighting</option>
+          </select>
+        </div>
+
+        <button class="btn-primary" type="button" id="sort-price-btn" aria-pressed="false">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"></path>
+            <path d="M7 10l5-5 5 5"></path>
+          </svg>
+          Sort price
+        </button>
+      </div>
+
+      <p class="results-status" id="results-status" aria-live="polite"></p>
+    </section>
+
+    <section aria-label="Products">
+      <div class="product-grid" id="product-list">
+        <article class="product" data-category="Accessories" data-price="24">
+          <div class="product-media" aria-hidden="true">
+            <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M40 34V24a20 20 0 0 1 40 0v10" stroke="#0B3D2E" stroke-width="4" stroke-linecap="round"/>
+              <path d="M24 34h72l-6 50a6 6 0 0 1-6 5H36a6 6 0 0 1-6-5L24 34Z" fill="#FFFFFF" stroke="#0B3D2E" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M26.5 48h67" stroke="#E2E0D8" stroke-width="2.5"/>
+              <circle cx="60" cy="60" r="6" fill="#F5A623"/>
+            </svg>
+          </div>
+          <div class="product-body">
+            <div class="product-header">
+              <h2 class="product-title">Canvas Bag</h2>
+              <p class="product-price">$24</p>
+            </div>
+            <p class="product-category">Accessories</p>
+          </div>
+        </article>
+
+        <article class="product" data-category="Lighting" data-price="48">
+          <div class="product-media" aria-hidden="true">
+            <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M36 46L46 18h28l10 28H36Z" fill="#FFFFFF" stroke="#0B3D2E" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M52 46c0 4.418 3.582 8 8 8s8-3.582 8-8" fill="#F5A623"/>
+              <path d="M60 46v36" stroke="#0B3D2E" stroke-width="4" stroke-linecap="round"/>
+              <rect x="40" y="80" width="40" height="8" rx="4" fill="#0B3D2E"/>
+            </svg>
+          </div>
+          <div class="product-body">
+            <div class="product-header">
+              <h2 class="product-title">Desk Lamp</h2>
+              <p class="product-price">$48</p>
+            </div>
+            <p class="product-category">Lighting</p>
+          </div>
+        </article>
+
+        <article class="product" data-category="Accessories" data-price="18">
+          <div class="product-media" aria-hidden="true">
+            <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="40" y="18" width="40" height="10" rx="3" fill="#0B3D2E"/>
+              <path d="M42 28h36l-4 54a6 6 0 0 1-6 6H52a6 6 0 0 1-6-6L42 28Z" fill="#FFFFFF" stroke="#0B3D2E" stroke-width="3.5" stroke-linejoin="round"/>
+              <rect x="41.5" y="48" width="37" height="16" rx="2" fill="#F5A623" fill-opacity="0.28" stroke="#F5A623" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="product-body">
+            <div class="product-header">
+              <h2 class="product-title">Travel Mug</h2>
+              <p class="product-price">$18</p>
+            </div>
+            <p class="product-category">Accessories</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Product Catalog</p>
+      <p>3 catalog items available</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

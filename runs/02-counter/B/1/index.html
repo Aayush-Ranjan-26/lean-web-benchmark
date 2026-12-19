@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quantity Counter</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="page-title">
+      <div class="accent-bar" aria-hidden="true"></div>
+      <header class="card-header">
+        <p class="eyebrow">Minimum 1 &middot; Maximum 5</p>
+        <h1 id="page-title">Quantity Counter</h1>
+      </header>
+
+      <div class="counter-panel">
+        <button
+          type="button"
+          id="decrease-btn"
+          class="btn btn-secondary"
+          disabled
+        >Decrease</button>
+
+        <div class="quantity-display">
+          <output
+            id="quantity"
+            class="quantity-value"
+            aria-live="polite"
+            aria-atomic="true"
+            aria-label="Quantity"
+          >1</output>
+          <div class="step-track" aria-hidden="true">
+            <span class="step is-active"></span>
+            <span class="step"></span>
+            <span class="step"></span>
+            <span class="step"></span>
+            <span class="step"></span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="increase-btn"
+          class="btn btn-primary"
+        >Increase</button>
+      </div>
+
+      <p id="boundary-note" class="boundary-note" aria-live="polite">
+        Minimum quantity reached (1).
+      </p>
+    </section>
+  </main>
+</body>
+</html>

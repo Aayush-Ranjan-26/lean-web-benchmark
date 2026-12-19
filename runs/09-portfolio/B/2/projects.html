@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Portfolio</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="projects.html" aria-current="page">Projects</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container">
+      <div class="page-header">
+        <p class="eyebrow">Work Index</p>
+        <h1>Projects</h1>
+        <p class="lead">
+          Explore selected projects below. Use the search field to filter project cards by name.
+        </p>
+      </div>
+
+      <section class="search-panel" aria-label="Filter projects">
+        <form class="search-form" role="search">
+          <label class="search-label" for="project-search">Search</label>
+          <input
+            id="project-search"
+            class="search-input"
+            type="search"
+            name="q"
+            placeholder="Filter by project name (e.g., Atlas or Beacon)"
+            autocomplete="off"
+            aria-describedby="search-count"
+          >
+          <p id="search-count" class="search-status" aria-live="polite">
+            Showing 2 of 2 projects.
+          </p>
+        </form>
+      </section>
+
+      <section aria-label="Project list">
+        <div id="projects-grid" class="grid-12">
+          <article class="card col-span-12 col-md-6" data-project-card data-project-name="Atlas">
+            <div class="card-media" aria-hidden="true">
+              <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="640" height="360" fill="#111111"/>
+                <circle cx="320" cy="180" r="108" stroke="#FFFFFF" stroke-width="2" opacity="0.35"/>
+                <ellipse cx="320" cy="180" rx="54" ry="108" stroke="#FFFFFF" stroke-width="2" opacity="0.35"/>
+                <line x1="212" y1="180" x2="428" y2="180" stroke="#FFFFFF" stroke-width="2" opacity="0.35"/>
+                <line x1="226" y1="132" x2="414" y2="132" stroke="#FFFFFF" stroke-width="1.5" opacity="0.25"/>
+                <line x1="226" y1="228" x2="414" y2="228" stroke="#FFFFFF" stroke-width="1.5" opacity="0.25"/>
+                <circle cx="362" cy="132" r="10" fill="#E76F51"/>
+                <circle cx="272" cy="228" r="6" fill="#FFFFFF"/>
+                <path d="M272 228 Q318 184 362 132" stroke="#E76F51" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag">Interface</span>
+                <span class="tag">Navigation</span>
+              </div>
+              <h2>Atlas</h2>
+              <p class="text-muted">
+                A structured knowledge and mapping interface designed for fast lookup, clear spatial hierarchy, and effortless cross-referencing across large sets of records.
+              </p>
+            </div>
+          </article>
+
+          <article class="card col-span-12 col-md-6" data-project-card data-project-name="Beacon">
+            <div class="card-media" aria-hidden="true">
+              <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="640" height="360" fill="#EFEFED"/>
+                <circle cx="320" cy="180" r="120" stroke="#111111" stroke-width="1.5" opacity="0.14"/>
+                <circle cx="320" cy="180" r="82" stroke="#111111" stroke-width="1.5" opacity="0.25"/>
+                <circle cx="320" cy="180" r="44" stroke="#E76F51" stroke-width="3"/>
+                <circle cx="320" cy="180" r="14" fill="#111111"/>
+                <rect x="88" y="256" width="128" height="12" rx="4" fill="#111111" opacity="0.15"/>
+                <rect x="424" y="92" width="128" height="12" rx="4" fill="#E76F51" opacity="0.75"/>
+                <rect x="424" y="114" width="92" height="8" rx="4" fill="#111111" opacity="0.2"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="tag">Status</span>
+                <span class="tag">Alerts</span>
+              </div>
+              <h2>Beacon</h2>
+              <p class="text-muted">
+                A lightweight status and notification workspace that highlights critical signals clearly, reducing visual noise so teams can scan updates at a glance.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div id="no-matches" class="empty-state" role="status" aria-live="polite" hidden>
+          <p>No matches</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Portfolio — Static HTML, CSS, and JavaScript.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

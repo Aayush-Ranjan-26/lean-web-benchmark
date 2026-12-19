@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Catalog</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="container header-inner">
+        <h1>Product Catalog</h1>
+        <p class="subtitle">Browse curated everyday essentials by category or price.</p>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <section class="controls-bar" aria-label="Catalog filters and sorting">
+        <div class="control-group">
+          <label for="category-select" class="control-label">Category</label>
+          <select id="category-select" name="category" class="control-select">
+            <option value="All" selected>All</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Lighting">Lighting</option>
+          </select>
+        </div>
+
+        <div class="controls-right">
+          <p id="result-count" class="result-count" aria-live="polite"></p>
+          <button type="button" id="sort-price-btn" class="btn-primary" aria-pressed="false">
+            Sort price
+          </button>
+        </div>
+      </section>
+
+      <section aria-label="Products">
+        <div id="product-grid" class="product-grid"></div>
+        <p id="empty-message" class="empty-message" role="status" hidden>No products</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p class="footer-text">Product Catalog</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

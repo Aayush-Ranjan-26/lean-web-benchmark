@@ -1,0 +1,18 @@
+{
+  "task": "03-faq",
+  "size": "small",
+  "arm": "B",
+  "run": 2,
+  "wall_seconds": 61.73594889999731,
+  "exit_code": 0,
+  "model": "gemini-helium-high",
+  "usage": {
+    "input_tokens": 54645,
+    "output_tokens": 8517,
+    "thinking_tokens": 2846,
+    "cache_read_tokens": 200326,
+    "total_tokens": 63162
+  },
+  "response_chars": 2249,
+  "skill_activated": false
+}

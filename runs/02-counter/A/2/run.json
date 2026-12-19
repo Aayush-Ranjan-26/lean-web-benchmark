@@ -1,0 +1,18 @@
+{
+  "task": "02-counter",
+  "size": "small",
+  "arm": "A",
+  "run": 2,
+  "wall_seconds": 70.03035230000023,
+  "exit_code": 0,
+  "model": "gemini-helium-high",
+  "usage": {
+    "input_tokens": 56551,
+    "output_tokens": 7881,
+    "thinking_tokens": 2870,
+    "cache_read_tokens": 255230,
+    "total_tokens": 64432
+  },
+  "response_chars": 1683,
+  "skill_activated": true
+}

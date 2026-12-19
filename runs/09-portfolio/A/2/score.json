@@ -1,0 +1,47 @@
+{
+  "task": "09-portfolio",
+  "size": "large",
+  "arm": "A",
+  "run": 2,
+  "wall_seconds": 117.97130150000157,
+  "exit_code": 0,
+  "model": "gemini-helium-high",
+  "usage": {
+    "input_tokens": 75174,
+    "output_tokens": 16176,
+    "thinking_tokens": 4597,
+    "cache_read_tokens": 610925,
+    "total_tokens": 91350
+  },
+  "response_chars": 2239,
+  "skill_activated": true,
+  "passed": 5,
+  "total": 5,
+  "console_errors": 0,
+  "accessibility_violations": 0,
+  "loc": 516,
+  "files": 5,
+  "checks": [
+    {
+      "name": "behaviour",
+      "pass": true
+    },
+    {
+      "name": "layout-375",
+      "pass": true
+    },
+    {
+      "name": "layout-1280",
+      "pass": true
+    },
+    {
+      "name": "accessibility",
+      "pass": true
+    },
+    {
+      "name": "console",
+      "pass": true
+    }
+  ],
+  "evaluation_error": null
+}

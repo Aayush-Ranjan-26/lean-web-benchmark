@@ -1,0 +1,18 @@
+{
+  "task": "10-todo",
+  "size": "large",
+  "arm": "A",
+  "run": 1,
+  "wall_seconds": 170.8976754000032,
+  "exit_code": 0,
+  "model": "gemini-helium-high",
+  "usage": {
+    "input_tokens": 100265,
+    "output_tokens": 20179,
+    "thinking_tokens": 7211,
+    "cache_read_tokens": 1213596,
+    "total_tokens": 120444
+  },
+  "response_chars": 2371,
+  "skill_activated": true
+}

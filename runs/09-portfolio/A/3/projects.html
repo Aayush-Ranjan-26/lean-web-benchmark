@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="projects.html" aria-current="page">Projects</a>
+        <a class="nav-link" href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <h1>Projects</h1>
+    <p>Browse and filter featured projects by name.</p>
+
+    <div class="search-field">
+      <label class="search-label" for="project-search">Search</label>
+      <input
+        class="search-input"
+        id="project-search"
+        type="search"
+        placeholder="Filter projects by name"
+        autocomplete="off"
+      >
+    </div>
+
+    <ul class="project-grid" id="project-list">
+      <li class="card" data-project-name="Atlas">
+        <h2>Atlas</h2>
+        <p>A lightweight geographic index for organizing and exploring regional datasets.</p>
+      </li>
+      <li class="card" data-project-name="Beacon">
+        <h2>Beacon</h2>
+        <p>A status overview dashboard that surfaces service health and uptime alerts.</p>
+      </li>
+    </ul>
+
+    <p class="empty-state" id="no-matches" role="status" aria-live="polite" hidden>No matches</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Portfolio</p>
+    </div>
+  </footer>
+
+  <script src="projects.js"></script>
+</body>
+</html>

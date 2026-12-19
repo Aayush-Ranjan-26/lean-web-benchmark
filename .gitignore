@@ -1,0 +1,11 @@
+tools/
+browsers/
+node_modules/
+private-gh/
+*.env
+.env*
+__pycache__/
+install-inspect.ps1
+cli.log
+**/cli.log
+agy.log

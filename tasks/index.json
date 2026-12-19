@@ -1,0 +1,52 @@
+[
+  {
+    "task": "01-theme",
+    "size": "small",
+    "title": "Theme switcher"
+  },
+  {
+    "task": "02-counter",
+    "size": "small",
+    "title": "Quantity counter"
+  },
+  {
+    "task": "03-faq",
+    "size": "small",
+    "title": "FAQ accordion"
+  },
+  {
+    "task": "04-converter",
+    "size": "small",
+    "title": "Temperature converter"
+  },
+  {
+    "task": "05-contact",
+    "size": "medium",
+    "title": "Contact form"
+  },
+  {
+    "task": "06-products",
+    "size": "medium",
+    "title": "Product catalog"
+  },
+  {
+    "task": "07-budget",
+    "size": "medium",
+    "title": "Budget planner"
+  },
+  {
+    "task": "08-booking",
+    "size": "medium",
+    "title": "Appointment booking"
+  },
+  {
+    "task": "09-portfolio",
+    "size": "large",
+    "title": "Portfolio site"
+  },
+  {
+    "task": "10-todo",
+    "size": "large",
+    "title": "Task workspace"
+  }
+]

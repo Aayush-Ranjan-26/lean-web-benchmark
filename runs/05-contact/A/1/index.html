@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <h1>Contact Studio</h1>
+      <p class="lead">Send a message using the local simulation form below.</p>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="form-heading">
+        <h2 id="form-heading" class="sr-only">Contact form</h2>
+
+        <div id="form-status" class="status" role="status" aria-live="polite" hidden></div>
+
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+            />
+            <p id="name-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+            />
+            <p id="email-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              minlength="10"
+              required
+              aria-describedby="message-hint"
+            ></textarea>
+            <p id="message-hint" class="field-hint">At least 10 characters.</p>
+            <p id="message-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <button type="submit" class="btn-primary">Send</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

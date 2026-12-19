@@ -1,0 +1,47 @@
+{
+  "task": "05-contact",
+  "size": "medium",
+  "arm": "A",
+  "run": 1,
+  "wall_seconds": 126.1312831000032,
+  "exit_code": 0,
+  "model": "gemini-helium-high",
+  "usage": {
+    "input_tokens": 74679,
+    "output_tokens": 17279,
+    "thinking_tokens": 7233,
+    "cache_read_tokens": 514152,
+    "total_tokens": 91958
+  },
+  "response_chars": 2293,
+  "skill_activated": true,
+  "passed": 5,
+  "total": 5,
+  "console_errors": 0,
+  "accessibility_violations": 0,
+  "loc": 409,
+  "files": 3,
+  "checks": [
+    {
+      "name": "behaviour",
+      "pass": true
+    },
+    {
+      "name": "layout-375",
+      "pass": true
+    },
+    {
+      "name": "layout-1280",
+      "pass": true
+    },
+    {
+      "name": "accessibility",
+      "pass": true
+    },
+    {
+      "name": "console",
+      "pass": true
+    }
+  ],
+  "evaluation_error": null
+}

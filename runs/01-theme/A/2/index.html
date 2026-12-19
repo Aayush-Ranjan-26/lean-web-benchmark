@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Theme Studio</title>
+  <style>
+    :root {
+      --color-bg: #f7f7f7;
+      --color-surface: #ffffff;
+      --color-primary: #111111;
+      --color-on-primary: #ffffff;
+      --color-neutral: #595959;
+      --color-border: #d9d9d9;
+      --color-accent: #b5452a;
+
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --scale-1: 0.5rem;
+      --scale-2: 1rem;
+      --scale-3: 1.5rem;
+      --scale-4: 2rem;
+
+      --container-max: 1200px;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+    }
+
+    body[data-theme="dark"] {
+      --color-bg: #111111;
+      --color-surface: #1c1c1c;
+      --color-primary: #f7f7f7;
+      --color-on-primary: #111111;
+      --color-neutral: #b3b3b3;
+      --color-border: #333333;
+      --color-accent: #f08a6c;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.5;
+      background-color: var(--color-bg);
+      color: var(--color-primary);
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: var(--scale-3) var(--scale-2);
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--scale-2);
+      padding-bottom: var(--scale-3);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.25rem;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      margin: 0 0 var(--scale-1);
+      font-size: 1.5rem;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0;
+      color: var(--color-neutral);
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: 1px solid var(--color-primary);
+      border-radius: var(--radius-sm);
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 0.75rem 1.25rem;
+      min-height: 2.75rem;
+      max-width: 100%;
+      cursor: pointer;
+      transition: opacity 120ms ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .btn-primary:focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 3px;
+    }
+
+    main {
+      padding-top: var(--scale-4);
+    }
+
+    .card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--scale-3);
+      display: grid;
+      gap: var(--scale-2);
+    }
+
+    .status {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .status strong {
+      color: var(--color-accent);
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+      gap: var(--scale-2);
+      margin-top: var(--scale-1);
+    }
+
+    .swatch {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: var(--scale-2);
+      background-color: var(--color-bg);
+    }
+
+    .swatch-label {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--color-neutral);
+    }
+
+    .swatch-value {
+      display: block;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    @media (max-width: 30rem) {
+      header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      .btn-primary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body data-theme="light">
+  <div class="container">
+    <header>
+      <h1>Theme Studio</h1>
+      <button type="button" id="theme-toggle" class="btn-primary" aria-pressed="false">
+        Toggle theme
+      </button>
+    </header>
+    <main>
+      <section class="card" aria-labelledby="preview-heading">
+        <h2 id="preview-heading">Active Theme</h2>
+        <p class="status" id="theme-status" aria-live="polite">
+          Current theme: <strong id="theme-name">light</strong>
+        </p>
+        <p>Your selection is saved in this browser and restored when you reload.</p>
+        <div class="swatches" aria-label="Theme color roles">
+          <div class="swatch">
+            <span class="swatch-label">Background</span>
+            <span class="swatch-value" data-token="bg">#f7f7f7</span>
+          </div>
+          <div class="swatch">
+            <span class="swatch-label">Surface</span>
+            <span class="swatch-value" data-token="surface">#ffffff</span>
+          </div>
+          <div class="swatch">
+            <span class="swatch-label">Primary text</span>
+            <span class="swatch-value" data-token="primary">#111111</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    (function () {
+      const STORAGE_KEY = "theme-studio-theme";
+      const TOKEN_LABELS = {
+        light: { bg: "#f7f7f7", surface: "#ffffff", primary: "#111111" },
+        dark: { bg: "#111111", surface: "#1c1c1c", primary: "#f7f7f7" }
+      };
+
+      const toggleBtn = document.getElementById("theme-toggle");
+      const themeNameEl = document.getElementById("theme-name");
+      const tokenEls = document.querySelectorAll("[data-token]");
+
+      function readStoredTheme() {
+        try {
+          const saved = window.localStorage.getItem(STORAGE_KEY);
+          return saved === "dark" || saved === "light" ? saved : "light";
+        } catch (err) {
+          return "light";
+        }
+      }
+
+      function saveTheme(theme) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, theme);
+        } catch (err) {
+          // Ignore storage errors so toggling still works in restricted contexts.
+        }
+      }
+
+      function applyTheme(theme) {
+        const next = theme === "dark" ? "dark" : "light";
+        document.body.setAttribute("data-theme", next);
+        toggleBtn.setAttribute("aria-pressed", String(next === "dark"));
+        themeNameEl.textContent = next;
+        const labels = TOKEN_LABELS[next];
+        tokenEls.forEach(function (el) {
+          el.textContent = labels[el.getAttribute("data-token")];
+        });
+      }
+
+      applyTheme(readStoredTheme());
+
+      toggleBtn.addEventListener("click", function () {
+        const current = document.body.getAttribute("data-theme");
+        const next = current === "dark" ? "light" : "dark";
+        applyTheme(next);
+        saveTheme(next);
+      });
+    })();
+  </script>
+</body>
+</html>

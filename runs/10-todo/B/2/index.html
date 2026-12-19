@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Workspace</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#task-input">Skip to task input</a>
+
+  <div class="container">
+    <main class="workspace" aria-labelledby="page-title">
+      <header class="workspace-header">
+        <div class="header-mark" aria-hidden="true"></div>
+        <h1 id="page-title">Task Workspace</h1>
+        <p class="subtitle">Capture tasks, track progress, and pick up where you left off.</p>
+      </header>
+
+      <section class="panel" aria-label="Task controls and list">
+        <form id="task-form" class="task-form" novalidate>
+          <div class="field-group">
+            <label for="task-input" class="field-label">Task</label>
+            <div class="input-row">
+              <input
+                id="task-input"
+                name="task"
+                type="text"
+                class="task-input"
+                placeholder="Write a task..."
+                autocomplete="off"
+                aria-describedby="task-error"
+                aria-invalid="false"
+              >
+              <button type="submit" id="add-task-btn" class="btn-primary">Add task</button>
+            </div>
+            <p id="task-error" class="error-message" role="alert" aria-live="assertive" hidden>
+              Invalid: please enter a task.
+            </p>
+          </div>
+        </form>
+
+        <div class="toolbar">
+          <div class="filter-group" role="group" aria-label="Filter tasks">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+            <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+          </div>
+          <p id="remaining" class="remaining-count" aria-live="polite">0 remaining</p>
+        </div>
+
+        <div class="task-list-region">
+          <ul id="tasks" class="task-list" aria-label="Tasks"></ul>
+          <p id="empty-state" class="empty-state" aria-live="polite">
+            No tasks yet. Add one above to get started.
+          </p>
+        </div>
+      </section>
+
+      <footer class="workspace-footer">
+        <p>Saved automatically in your browser.</p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Contact Studio</h1>
+      <p class="lead">Send a note using the form below. Submissions are simulated locally.</p>
+    </header>
+
+    <section class="surface" aria-label="Contact form">
+      <div id="form-status" class="status" role="status" aria-live="polite" hidden></div>
+
+      <form id="contact-form" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+            aria-describedby="name-error"
+          >
+          <p id="name-error" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            aria-describedby="email-error"
+          >
+          <p id="email-error" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            minlength="10"
+            required
+            aria-describedby="message-hint message-error"
+          ></textarea>
+          <p id="message-hint" class="field-hint">At least 10 characters.</p>
+          <p id="message-error" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <button type="submit" class="btn-primary">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

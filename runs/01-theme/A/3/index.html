@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Theme Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="light">
+  <div class="container">
+    <header class="site-header">
+      <h1>Theme Studio</h1>
+      <button type="button" id="theme-toggle" class="btn-primary" aria-pressed="false">
+        Toggle theme
+      </button>
+    </header>
+
+    <main>
+      <section class="panel" aria-labelledby="preview-heading">
+        <div class="accent-bar" aria-hidden="true"></div>
+        <h2 id="preview-heading">Live Theme Preview</h2>
+        <p class="lead">
+          Switch between light and dark palettes. Your preference is saved in this browser and
+          restored on reload.
+        </p>
+        <p class="status-line" id="theme-status" aria-live="polite">Current theme: Light</p>
+      </section>
+
+      <section class="swatches" aria-label="Active color tokens">
+        <article class="swatch-card">
+          <span class="swatch swatch-bg" aria-hidden="true"></span>
+          <h3>Background</h3>
+          <code class="token-value" data-token="bg">#F7F7F7</code>
+        </article>
+        <article class="swatch-card">
+          <span class="swatch swatch-surface" aria-hidden="true"></span>
+          <h3>Surface</h3>
+          <code class="token-value" data-token="surface">#FFFFFF</code>
+        </article>
+        <article class="swatch-card">
+          <span class="swatch swatch-primary" aria-hidden="true"></span>
+          <h3>Primary</h3>
+          <code class="token-value" data-token="primary">#111111</code>
+        </article>
+        <article class="swatch-card">
+          <span class="swatch swatch-accent" aria-hidden="true"></span>
+          <h3>Accent</h3>
+          <code class="token-value" data-token="accent">#B84326</code>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

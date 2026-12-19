@@ -1,0 +1,6 @@
+Probe date 2026-12-19. Portable Google CLI version 1.6.1.
+Help lists --dangerously-skip-permissions, --output-format json, --model and --no-server.
+Tiny prompt: Reply with exactly OK.
+Default model probe returned SUCCESS, input 37932, output 132, total 38064.
+Pinned gemini-helium-high probe returned SUCCESS, input 37938, output 72, total 38010.
+Output includes thinking_tokens as a separate usage field.

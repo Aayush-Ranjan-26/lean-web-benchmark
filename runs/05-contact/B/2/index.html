@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Studio</title>
+  <meta name="description" content="Contact Studio — local simulation contact form." />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to contact form</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <svg class="brand-mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="16" height="16" rx="4" fill="#111111" />
+          <circle cx="13" cy="7" r="2.5" fill="#E76F51" />
+        </svg>
+        <span>Contact Studio</span>
+      </div>
+      <span class="header-badge">Local Simulation</span>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container layout-grid">
+      <section class="intro-column" aria-labelledby="page-title">
+        <p class="eyebrow">Direct Inquiry</p>
+        <h1 id="page-title">Contact Studio</h1>
+        <p class="lead">
+          Share a note using the form. Submissions are validated right in your browser and simulated locally with no external requests.
+        </p>
+
+        <ul class="info-list">
+          <li class="info-item">
+            <span class="info-label">Validation</span>
+            <span class="info-value">Nonblank name, valid email, and at least 10 characters in the message.</span>
+          </li>
+          <li class="info-item">
+            <span class="info-label">Mode</span>
+            <span class="info-value">Local simulation only — nothing leaves your device.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="form-column" aria-label="Contact form">
+        <div class="form-card">
+          <div id="form-status" class="status-banner" role="status" aria-live="polite" hidden>
+            <svg class="status-icon" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.75" />
+              <path d="M6.25 10.25L8.85 12.85L13.75 7.45" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span id="form-status-text" class="status-text"></span>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="field">
+              <label class="field-label" for="name">Name</label>
+              <input
+                class="field-control"
+                id="name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Alex Rivera"
+                aria-describedby="name-error"
+                required
+              />
+              <p class="field-error" id="name-error" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="email">Email</label>
+              <input
+                class="field-control"
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="alex@example.com"
+                aria-describedby="email-error"
+                required
+              />
+              <p class="field-error" id="email-error" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <div class="field-header">
+                <label class="field-label" for="message">Message</label>
+                <span class="field-meta" id="message-count" aria-live="off">0 / 10 min</span>
+              </div>
+              <textarea
+                class="field-control"
+                id="message"
+                name="message"
+                rows="5"
+                minlength="10"
+                placeholder="Tell us how we can help..."
+                aria-describedby="message-hint message-error"
+                required
+              ></textarea>
+              <p class="field-hint" id="message-hint">Please write at least 10 characters.</p>
+              <p class="field-error" id="message-error" role="alert" hidden></p>
+            </div>
+
+            <div class="form-actions">
+              <p class="privacy-note">All fields are required.</p>
+              <button type="submit" class="btn-primary">Send</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Contact Studio</p>
+      <p>Offline-ready HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+</body>
+</html>

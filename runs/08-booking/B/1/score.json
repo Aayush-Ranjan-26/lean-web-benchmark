@@ -1,0 +1,48 @@
+{
+  "task": "08-booking",
+  "size": "medium",
+  "arm": "B",
+  "run": 1,
+  "wall_seconds": 94.57263209999655,
+  "exit_code": 0,
+  "model": "gemini-helium-high",
+  "usage": {
+    "input_tokens": 62769,
+    "output_tokens": 16196,
+    "thinking_tokens": 5180,
+    "cache_read_tokens": 358795,
+    "total_tokens": 78965
+  },
+  "response_chars": 2362,
+  "skill_activated": false,
+  "passed": 4,
+  "total": 5,
+  "console_errors": 0,
+  "accessibility_violations": 1,
+  "loc": 598,
+  "files": 3,
+  "checks": [
+    {
+      "name": "behaviour",
+      "pass": true
+    },
+    {
+      "name": "layout-375",
+      "pass": true
+    },
+    {
+      "name": "layout-1280",
+      "pass": true
+    },
+    {
+      "name": "accessibility",
+      "pass": false,
+      "error": "expect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 1"
+    },
+    {
+      "name": "console",
+      "pass": true
+    }
+  ],
+  "evaluation_error": null
+}
